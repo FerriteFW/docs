@@ -6,7 +6,7 @@
 | AIS | Ship position reports on marine VHF; decoded, never sent. |
 | APC | The PA drive voltage (DAC2, PA5), read from the calibration curves. |
 | APRS | Packet position and message network on 144.390 MHz (US; the frequency follows the region). |
-| APRS mode | MENU 0 5 3: Off, Tracker (beacons only), On or KISS. On: slot C becomes the APRS slot, watched and decoding; with C active, PTT A opens a message. |
+| APRS mode | MENU 0 5 3: Off, Tracker (beacons only), On, KISS or Pager (pages only, DEC-20). On: slot C becomes the APRS slot, watched and decoding; with C active, PTT A opens a message. |
 | Automatic view | A computed channel list: All, per band, Recent, Nearby. Never stored. |
 | Background job | A zone scan or decoder that a watched slot runs instead of one frequency. |
 | Band scope | A muted sweep on the active slot's chip showing signal bars across a span, with a waterfall row (chapter 21: hold 1 on home; settings at MENU 0 3 1). |
@@ -49,7 +49,7 @@
 | Owner card | Your name and contact details, optionally shown at power-on (MENU 0 7 3 3). |
 | Path machine | The one piece of code that owns the RF path selects, the band relay and PA7/PC5, break before make (SAFE-11). |
 | Path pins | GPIOs that select the RX and TX RF paths. All cleared before one is set; never RX and TX together. |
-| POCSAG | Pager protocol, decoded at 512, 1200 or 2400 baud. |
+| POCSAG | Pager protocol, decoded at 1200 or 2400 baud (512 isn't one of the radio's modem speeds, DEC-23). |
 | Popups | 0 4 4: whether decoder hits show a toast; they always go to the event log. |
 | Priority channel | A channel checked during scans: a zone's priority 1 and 2, or one with the Priority flag (CHAN-24, SCAN rules). |
 | Quick message | One of nine stored APRS message texts for fast replies. |

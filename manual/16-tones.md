@@ -44,6 +44,7 @@ No mock-up yet.
 > - **TONE-6** Tail elimination on receive: mute on the same events from the other station.
 > - **TONE-7** A channel's Tail elimination is Global (the radio's, 0 8 8), Off or On (sent on this channel at the radio's phase, 0 8 8 3).
 > - **TONE-8** The end tone (roger beep, "audio tail") goes out after PTT is released, while still keyed, before the PA drops. Order at unkey (TX-26): end tone → CW ID when due → tail elimination (55 Hz or phase) → PA drive 0. The mic is muted while it plays.
+>     - **TONE-8.1** Once the unkey is done, the end tone just sent plays again on the radio's own speaker, through the local beep (SND-11; skipped while a signal plays, SND-13), so the operator hears it as stock's release beep is heard (Alex, Nov 27, 2026, ferrite#296: "we could play it after we play the one on the air"). It plays as one sound, as on air (the amp on once, the notes back to back), once receive is back after the unkey, so neither receive nor a quick re-key waits for it; only a PTT over's own end tone plays (not a crossband pass's, nor one from an earlier key-up).
 > - **TONE-10** End tones (decision 141): short, at the tones' deviation, with a silent lead-in, before TX-47's 400 ms carrier hold.
 >     - **TONE-10.1** The end tone is chosen in 0 8 4; a channel's End tone overrides it, VFOs use 0 8 8 3.
 >     - **TONE-10.2** The choices, each short:

@@ -59,7 +59,7 @@ Turn the volume knob on. The boot screen shows the logo, FERRITE, the version, y
 > **Spec: after the self-test**
 >
 > - **BOOT-12** No layout header: write it and the defaults, then run setup.
-> - **BOOT-13** PIN set: ask for it; three wrong entries wait 30 s.
+> - **BOOT-13** PIN set: ask for it; three wrong entries wait 30 s, a wait owed from before the power cycle too (PIN-3).
 > - **BOOT-14** One reset, reached two ways, that leaves a new radio.
 >     - **BOOT-14.1** One reset, reached from 0 9 7 2: a screen listing what goes, OK, then hold # for 3 s.
 >     - **BOOT-14.2** Holding MENU at power-on reaches the same reset, with the same steps.

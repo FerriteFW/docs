@@ -42,7 +42,7 @@ No mock-up yet.
 > - **PWR-4** Never sleep while squelch is open, a decoder or scan runs, either chip transmits or is in the unkey wait, or crossband runs. Watch alone doesn't keep a chip awake (PWR-19).
 > - **PWR-5** Sleep: REG_30 = 0, REG_37 = 0x1D00. Wake: REG_37 = 0x9D1F, then the receive sequence, which sets 0x9F1F (SQL-18.9): a chip awake and receiving reads 0x9F1F.
 > - **PWR-6** Sleep turns the sleeping slot's receive path select off and wake turns it back on, as stock, except while a broadcast plays: then the select stays on (BCR-19); never while either chip transmits or is in the unkey wait (TX-29), and only through the path machine.
-> - **PWR-7** One BK4829 awake at a time: the chip being listened to; the other sleeps until watch turns to it. A key-up wakes the chip for the transmit band and sleeps the other. Only APRS mode keeps a second chip awake, for slot C.
+> - **PWR-7** One BK4829 awake at a time: the chip being listened to; the other sleeps until watch turns to it. A key-up wakes the chip for the transmit band and sleeps the other. Only a kept C (APRS mode, Pager mode, KISS) keeps a second chip awake: C's, and the other chip with it while it has a slot (decision 503); Battery Save's sleep still sleeps the other one (PWR-19).
 > - **PWR-8** Battery Save shows on the Status page, not the status bar.
 > - **PWR-19** Watched chips follow Battery Save's own sleep/wake cycle, as stock dual watch does; a watched slot may miss the first fraction of a second. Watch default stays A+B. With APRS mode on, slot C's chip stays out of the sleep (its decoder runs, PWR-4) and the other chip keeps the cycle.
 > - **PWR-21** BK4829 settle waits around waking and sleeping (decision 119).
@@ -148,6 +148,7 @@ Battery Save logic is in the `ferrite` scaffold, not yet on a radio. Battery Sav
   - PWR-13, PWR-15: Nov 23, 2026: PWR-13 retired (obsolete: transmit uses the battery reading, TX-32, rather than waiting on it); PWR-15 was TX-32 said again, so it points there.
   - PWR-6: changed Oct 13, 2026 (decision 113): the select stays on during a broadcast (BCR-19), where its switching clicked in the shared speaker amp.
   - PWR-21: decision 119, Oct 13, 2026: a deliberate change from stock's no-wait wake, bench-tuned (the clicks at each chip-swapping hop and each Battery Save phase during a broadcast).
+  - PWR-7: changed Nov 29, 2026 (decision 503): beside a kept C, the other chip stays awake with Battery Save awake.
   - PWR-7, PWR-19: changed Oct 13, 2026 (decision 111): one BK4829 awake at a time (stock's watch, `analysis/watch.md`); APRS mode keeps C's chip awake, through Battery Save too.
 
 ### Open points

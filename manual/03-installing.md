@@ -54,6 +54,8 @@ No mock-up yet.
 > - **INST-12** At boot, check framing, size and SHA-256, then copy it to SPI 0x008000 (layout 3, decision 333). A known hash is "verified"; an unknown one is stored only after on-screen confirmation.
 > - **INST-13** Later updates, with or without the patch, leave the stored patch alone.
 > - **INST-14** Without a patch, USB, LSB and CW in HF mode are hidden; everything else works (HF-20).
+> - **INST-15** Install's Ferrite release is the one Console carries (the desktop apps and the single file); the website build carries none, so Install takes the latest from ferritefw.dev's feed, as Update does (UPD-25): the `.ffw` downloaded, used only when its SHA-256 is the feed's, then checked whole (its signature inside, UPD-27), and shown as "from ferritefw.dev". Offline, or with a release that needs a newer Console, it says so, and a file can still be picked under Advanced. (ferrite#293: from 0.9.5 the website's Install stopped after the backup with "No Ferrite image".)
+> - **INST-16** Install's first step says to charge the radio to over 50% first (decision 477): a radio on its stock firmware can't tell Console its battery, and an install that stops part way can leave it without working firmware.
 
 ### Under the hood
 

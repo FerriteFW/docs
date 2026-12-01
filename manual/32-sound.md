@@ -39,6 +39,7 @@ No mock-up yet.
 > - **SND-9** The amp (PE4) is off when nothing plays, and in the safe state.
 > - **SND-10** Side connector mute grounded: internal speaker and mic off.
 > - **SND-11** Key beeps, UI beeps and alert tones come from DAC1 (PA4) into the speaker amp, as stock's key beeps do (its voice-prompt engine): DAC on, 30 ms, amp on; amp off, 30 ms, DAC off. The chips keep receiving; the one passing audio is muted for the beep (REG_47) and unmuted after. Never while transmitting. Tones that go on air stay on the BK4829 (TONE-12).
+>     - **SND-11.1** A beep writes nothing on a chip but its audio route (REG_47: muted, put back by the receive tick): not its mode (REG_30), tone register (REG_70) or modem, so no decoder needs setting up again after it (decision 492). The chip's own beep (stock's REG_30 mode 3 with tone 1) isn't used.
 > - **SND-12** The speaker mic is found as stock finds it, and takes over the speaker and the mic.
 >     - **SND-12.1** The speaker mic is found as stock finds it, on PC15 (input with pull-up, low = connected): at boot two readings 50 ms apart, both low; then a reading every 10 ms, and four in a row against the state change it (40 ms; one reading back at the state starts the count again).
 >     - **SND-12.2** Connected: PE1 high, the speaker switched to the side connector: only the speaker mic plays.
