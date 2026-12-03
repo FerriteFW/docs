@@ -50,7 +50,7 @@ The three layout boards above predate the name-first channel cards (decision 54)
 
 | Menu | Setting | Values | Default |
 | --- | --- | --- | --- |
-| 0 7 1 | Theme | Dark, daylight, night red, cyberpunk | Dark |
+| 0 7 1 1 | Theme | Dark, daylight, night red, cyberpunk, colour | Dark |
 | 0 7 2 | Home layout | Watch, single + scope, watch + activity | Watch |
 | MENU 7 | Watch | Off, A+B, A+B+C | A+B |
 
@@ -73,7 +73,7 @@ The three layout boards above predate the name-first channel cards (decision 54)
 > - **HOME-7** Redraw only what changed; the meter never makes the frequency flicker.
 > - **HOME-8** Holding a digit runs its shortcut at the long-press time, while still held; a popup in the middle of the screen names it for 1.2 s: just the feature's name, with the new value under it for a setting (hold 0: the channel). The hint bar stays. The release does nothing. No page shows during the hold; the list of shortcuts is a reference page at MENU 0 9 1 3.
 > - **HOME-9** Toasts replace the hint bar for 3 s and never cover the frequency.
-> - **HOME-10** # (short) on home opens the quick help on the holds (decision 376; Alex: "start with the hold page"); # goes on through the help pages (holds, home keys, side keys, menu numbers, the manual) and round, ◀▶ as on About (HELP-1), and BACK goes home. While a watched slot is receiving, # pauses watch instead (WATCH-6) and the hint bar says "# Pause". Hold # stays key lock. The Status page is MENU 0 0 (SBAR-13). In the single + scope layout # pauses and resumes the strip instead (MODE-5.1, decision 441); the quick help opens from the other two layouts.
+> - **HOME-10** # (short) on home opens the quick help on the holds (decision 376; Alex: "start with the hold page"); # goes on through the help pages (holds, home keys, side keys, menu numbers, the LEDs, the manual) and round, ◀▶ as on About (HELP-1), and BACK goes home. While a watched slot is receiving, # pauses watch instead (WATCH-6) and the hint bar says "# Pause". Hold # stays key lock. The Status page is MENU 0 0 (SBAR-13). In the single + scope layout # pauses and resumes the strip instead (MODE-5.1, decision 441); the quick help opens from the other two layouts.
 >     - **HOME-10.1** The home hint bar starts with "Hold ABC Edit" (the slot's settings, EDIT-1, EDIT-2); a tap's A·B·C wasn't worth its place.
 > - **HOME-11** The slots are always stacked A, B, C, top to bottom; ABC only changes which one is large, in its own place.
 > - **HOME-12** In the watch layout the three cards fill the content area: the large card 124 px tall, the others 67 px, 6 px apart, with 5 px clear below the status bar and above the hint bar. The extra height spaces the rows out; nothing new is shown (decision 98).

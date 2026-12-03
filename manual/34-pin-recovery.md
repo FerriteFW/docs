@@ -30,6 +30,7 @@ No mock-up yet.
 > **Spec: PIN**
 >
 > - **PIN-1** With a PIN set, ask for it at power on, and at unlock when chosen, before anything else is usable.
+>     - **PIN-1.1** Only the right PIN leaves the power-on PIN screen: nothing that goes home by itself does (Low Power Mode coming on, On or Auto, a timeout), and a screen that opens over it by itself (an alert, WX-4) leads back to it, by BACK or hold BACK. Switched off in Low Power Mode, the radio skipped the PIN at the next power on: Low Power Mode came back on at the first tick and went home (a Discord report, Nov 30, 2026; decision 524).
 > - **PIN-2** Digits are masked; the screen shows attempts left and the settings-reset hint.
 >     - **PIN-2.1** At power on, the PIN screen also shows the owner card (SETUP-11) under the attempts line: "If found, please contact", then the name (larger), the callsign, the phone and the e-mail that are set, whatever the boot screen is set to (0 7 3 3). Nothing when the card is empty (a callsign alone isn't a card); not at unlock or in the PIN settings.
 > - **PIN-3** Three wrong entries: wait 30 s, always 30 s; the right PIN clears the count. A power cycle undoes neither the count nor the wait: switched off during the wait, the radio waits the whole 30 s again at the next power-on (counted only while it is on, never more than 30 s). A settings restore or "Install again" keeps them, as it keeps the PIN (LINK-5).

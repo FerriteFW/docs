@@ -43,7 +43,7 @@ There's no arming step: after setup, transmit works on your region's amateur ban
 | 0 6 6 | Clock | 24 h, 12 h; from GPS on/off; manual | 24 h, from GPS |
 | 0 6 4 | Units | Metric, imperial, nautical | Metric |
 | 0 7 2 | Home layout | Watch, single + scope, watch + activity | Watch |
-| 0 7 1 | Theme | Dark, daylight, night red, cyberpunk | Dark |
+| 0 7 1 1 | Theme | Dark, daylight, night red, cyberpunk, colour | Dark |
 | 0 7 7 1 | Battery Save | Off, 1, 2, 3 | 1 |
 | 0 9 7 1 | Run setup again | — | — |
 

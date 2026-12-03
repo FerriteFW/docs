@@ -38,6 +38,7 @@ No mock-up yet.
 > - **SCAN-5** Resume: after the set time, when the carrier drops, or never (stop on hit). A zone's own rule overrides the radio's.
 > - **SCAN-6** Stopping with SIDE2 returns to the start or stays on the last hit, per Return to (0 1 6 4: Last hit by default, decision 434; a radio with saved settings keeps its choice). The last hit is the last frequency the scan stopped on: the slot's VFO moves there, or on a channel scan the slot goes to that channel, as a PTT on a hit does (SCAN-19).
 > - **SCAN-7** The scan screen shows the target, resume rule, position, hits (time, frequency or name, signal) and skip count.
+>     - **SCAN-7.1** A channel scan's target is "Zone NAME" ("No zone" for the implicit zone, CHAN-37), then the zones added with digits (SCAN-3) after one "+": their digits for up to four ("Zone Repeaters +0123"), past four how many ("+7 zones"). It always fits its row: a long zone name is shortened to the room left, the added zones never (decision 513, ferrite#308).
 > - **SCAN-8** Scanning keeps the receivers awake; it pauses while the crossband repeater runs.
 
 > **Spec: skip, priority, speed**
@@ -47,7 +48,8 @@ No mock-up yet.
 > - **SCAN-11** \* skips the current hit (hint bar "\* Skip"). A nuisance skip lasts for this scan only, held in RAM, never stored; it works while stopped on a signal and during the resume wait.
 > - **SCAN-12** Priority check: the zone's priority 1 and 2 channels, and any channel with the Priority flag (CHAN-24), are checked at the set interval (0 1 3).
 > - **SCAN-13** (Smart scan, replaced by SCAN-23's hit list in decision 72.)
-> - **SCAN-14** A scan never switches the relay: a range or band target that needs a relay state other than the active slot's is refused, naming the reason. Channel scans pass HF channels by (CHAN-26), so they never need it. The range preset editor refuses a start or end that would make a preset span 18 or 64 MHz: a toast ("Can't span 64 MHz, one side only"), the edge stays where it was and the editor stays open.
+> - **SCAN-14** A scan never switches the relay: a range or band target that needs a relay state other than the active slot's is refused, naming the reason. Channel scans pass the channels the relay as it is can't receive (CHAN-26.3), so they never need it. The range preset editor refuses a start or end that would make a preset span 18 or 64 MHz: a toast ("Can't span 64 MHz, one side only"), the edge stays where it was and the editor stays open.
+>     - **SCAN-14.1** A channel scan whose list mixes 18–64 MHz channels with ones above 64 MHz scans one side only (CHAN-26.3) and says so as it starts, in a toast: "CB channels only" (the active slot on 18–64 MHz) or "CB channels skipped" (decision 513, Alex). Channels below 18 MHz count for neither side. A zone of one side says nothing.
 > - **SCAN-15** A list spanning both bands scans on both chips at once.
 
 > **Spec: scan keys** (decided Oct 6, 2026, after nicFW's scan keys)
@@ -95,6 +97,8 @@ No mock-up (scan screen not drawn). The screen and its keys (SCAN-16 – SCAN-19
   - SCAN-25: decision 86. Changed Nov 1, 2026 (decision 333): positions in the UI's list instead of a bitmap of channel numbers, which at 4,000 channels would have taken 1.5 KB for the three slots.
   - SCAN-3: changed Nov 1, 2026 (decision 333): written as built (the digits' zones 0–9; "scan all" never joined the set).
   - SCAN-24: decided Oct 7, 2026, decision 75.
+  - SCAN-14.1: Dec 1, 2026 (Alex, on ferrite#372; decision 513): a mixed zone's scan passed one side without a word.
+  - SCAN-7.1: decision 513, Dec 1, 2026 (ferrite#308, found by a fork's crash sweep): each added zone took " +N", so four or more cut the row.
 
 ### Open points
 

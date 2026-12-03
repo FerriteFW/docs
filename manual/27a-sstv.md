@@ -48,6 +48,7 @@ None: the mode a picture is sent in is picked each time (Robot 36 first).
 >     - **SSTV-5.3** Robot 36 sends lines 8 to 247 of a 256-line picture (its 240 from the middle); a picture shorter than the mode repeats its last line.
 >     - **SSTV-5.4** BACK stops the picture and unkeys; so do the transmit timeout and the battery under load (the key-up ends, the picture stops).
 >     - **SSTV-5.5** While a picture goes out, the screen shows it at half size (160 x 128, centred) and, below: "Sending" and the mode, with the slot and its power; the TX frequency in large digits; a progress bar; and the line and the time left, in full text colour (Alex, Nov 22, 2026: the line was too dim, and the frequency matters most while sending).
+>     - **SSTV-5.6** PTT while a picture keys up or goes out is refused and the picture carries on (TX-24.2): on the SSTV screen it shows "Sending SSTV" ("BACK stops it") and the screen stays; anywhere else (and VOX or a remote key-up) the TX refused screen says another transmission is in progress. Nothing it does unkeys the picture, and the refusal doesn't beep: DAC1 is playing the picture (decision 523).
 > - **SSTV-6** The test card: the colour bars, a grey ramp, the callsign large (or "NO CALL") and "Ferrite"; drawn as it's sent, never stored.
 > - **SSTV-7** Receive below 18 MHz isn't possible: the broadcast receiver (SI4732) that HF mode uses there isn't wired to the decoders' input (`analysis/audio_path.md`). 18-30 MHz SSB goes through the transceiver and is heard.
 

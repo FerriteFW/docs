@@ -12,6 +12,7 @@ Rule IDs that were dropped, moved or replaced. They are never reused. Generated 
 | BCR-11 | [20. FM broadcast receiver](#20-fm-broadcast-receiver) | Moved to ch 20a, HF-20. |
 | BCR-12 | [20. FM broadcast receiver](#20-fm-broadcast-receiver) | Moved to ch 20a, HF-21. |
 | BCR-18 | [20. FM broadcast receiver](#20-fm-broadcast-receiver) | Retired with the FM screen, decision 352: the broadcast slot's keys are BCR-25. |
+| BCR-23.2 | [20. FM broadcast receiver](#20-fm-broadcast-receiver) | Merged into SQL-18.10 (decision 494): a watch turn on a receiving chip to a slot set up otherwise keeps receive on whenever the chip's audio is open, the broadcast beside it being one case. Before… |
 | CAL-15 | [35. Calibration and trims](#35-calibration-and-trims) | Retired (decision 224): no transmit on the 200–300 MHz path until a 0.25 W ceiling was measured. |
 | CAL-16 | [35. Calibration and trims](#35-calibration-and-trims) | Retired (decision 224): the power setting showed "0.25 W", greyed, on 1.25 m. |
 | CAL-19 | [35. Calibration and trims](#35-calibration-and-trims) | Retired (decision 222): a sector with the trim marker and k ≠ 0 locked transmit until CAL-12 was built; the trim is now applied (CAL-12), and only one over ±20 ppm locks (CAL-6). |

@@ -127,6 +127,7 @@ When transmit is refused, the screen names the reason and the menu path that fix
 >     - **TX-51.2** Acks owed and a waiting digipeat are dropped: they'd be stale by the time the mode ends.
 >     - **TX-51.3** A KISS frame waits within KISS-13's 5 s; one still waiting then is dropped with a toast naming the mode ("KISS not sent: HF mode", HF-7).
 >     - **TX-51.4** The pause holds through a person's key-up from the scope or HF mode.
+> - **TX-52** While Console is connected over the cable (a link session on the cable, LINK-28), the radio's own PTT doesn't key: the TX refused screen says "Console is connected over the cable: PTT is off until it disconnects." A remote key-up over the link (LINK-20) still keys, and so does any PTT with Dry TX on (MENU 0 8 8 5, the PA at 0). A Bluetooth session doesn't block PTT. "Connected" is the cable's link session being active (a link frame within 10 s, `link::ACTIVE_MS`, LINK-28): a cable plugged in with no link session, the terminal or KISS on the cable don't block; PTT works again 10 s after Console's last frame (decision 528).
 > - **TX-36** HF transmit (18–64 MHz) always starts on Low: each time you tune onto an HF frequency, the power is Low until you raise it, because nothing on the radio measures the antenna match.
 
 > **Spec: key-up and unkey**
@@ -139,6 +140,7 @@ When transmit is refused, the screen names the reason and the menu path that fix
 >     - **TX-24.2** An APRS or KISS frame due while another transmission is under way (an SSTV picture, a PTT, another data key-up) waits for it to end, without counting against the channel's busy wait; and a key-up refused because one is under way leaves that one keyed (decision 442).
 > - **TX-25** Unkey only when every PTT input is released (PE3, PE2 and PE6).
 > - **TX-26** Unkey: tail tone, roger and CW ID while still keyed → PA drive 0 → wait ≥ 100 ms → paths back to RX.
+>     - **TX-26.1** The unkey's PA drive 0 is DAC2's data set to 0 with channel 2 left on, as stock (V0.30's unkey: one DAC2 = 0 write, then the 100 ms wait; stock's DAC2 is on from boot to power-off). PA5 is never switched to a GPIO at the unkey: from the first key-up it stays the DAC's output, at 0 V between key-ups. Beeps and playback on DAC1 change only channel 1's bits, and a beep's end resets the DAC only while channel 2 is off. Only the safe state (SAFE-7) resets the DAC and drives PA5 low as a GPIO (ferrite#354, decision 509).
 > - **TX-27** Break before make: all path pins clear before one is set; RX and TX paths never on together (crossband's XB-6 is the one exception, on different chips).
 > - **TX-28** The relay never switches while a chip is keyed or in the unkey wait.
 > - **TX-29** Battery Save never writes path pins or sleeps a chip while either chip transmits or is in the unkey wait; the sleep itself refuses while keyed, whoever asks (decision 128).

@@ -111,7 +111,7 @@ No menu number; on the HF screen's options page (hold MENU). Kept in the HF stat
 | Menu | Setting | Values | Default | Ch |
 | --- | --- | --- | --- | --- |
 | 0 4 1 | Event log | View, filter, clear | — | 24 |
-| 0 4 2 | POCSAG | Pages, Decode (off, on: Pager mode on slot C), frequency (6.25 kHz steps), capcode filter (one capcode, typed), Speed (1200, 2400) | Off, 439.9875 MHz, none, 1200 | 27 |
+| 0 4 2 | POCSAG | Pages, Decode (off, on: Pager mode on slot C), frequency (6.25 kHz steps), capcode filter (one capcode, typed), Speed (1200, 2400), Named only (off, on) | Off, 439.9875 MHz, none, 1200, Off | 27 |
 | 0 4 3 | DTMF decode | Off, on | On | 27 |
 | 0 4 4 | Popups | Off, on (3 s toast per decode) | On | 24 |
 | 0 4 5 1 | SAME | Off, on (US and Canada only; hidden elsewhere) | On | 23 |
@@ -166,7 +166,8 @@ No menu number; on the HF screen's options page (hold MENU). Kept in the HF stat
 
 | Menu | Setting | Values | Default | Ch |
 | --- | --- | --- | --- | --- |
-| 0 7 1 | Theme | Dark, daylight, night red, cyberpunk | Dark | 31 |
+| 0 7 1 1 | Theme | Dark, daylight, night red, cyberpunk, colour | Dark | 31 |
+| 0 7 1 2 | Colour | The colour theme's colour: Phosphor, Amber, Aurora, Ice, Plasma, Neon, Xenon, Sodium, Radium | Phosphor | 31 |
 | 0 7 2 | Layout | Watch, single + scope, watch + activity | Watch | 6 |
 | 0 7 3 1 | S-meter | Bars, dBm | Bars | 31 |
 | 0 7 3 2 | Power-on text | Off, callsign, 16-character text | Callsign | 31 |
@@ -177,7 +178,7 @@ No menu number; on the HF screen's options page (hold MENU). Kept in the HF stat
 | 0 7 4 4 | Wake on | Keys; keys and RX; keys, RX and TX | Keys and RX | 31 |
 | 0 7 4 5 | Key light | Off, with the screen, on key press, always | With the screen | 31 |
 | 0 7 5 1 | Key beep | Off, on | On | 32 |
-| 0 7 5 2 | Beep volume | Low, Mid, High | Mid | 32 |
+| 0 7 5 2 | Beep volume | Low, Mid, High, Max | Mid | 32 |
 | 0 7 5 3 | Alert tones | Off, on | On | 32 |
 | 0 7 5 4 | Arrival tone | Off, on | On | 28 |
 | 0 7 5 5 | Message sound | Off, Ding, Mail, Packet, Droid, Pager | Packet | 25 |

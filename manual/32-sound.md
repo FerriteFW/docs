@@ -20,7 +20,7 @@ No mock-up yet.
 | Menu | Setting | Values | Default |
 | --- | --- | --- | --- |
 | 0 7 5 1 | Key beep | Off, on | On |
-| 0 7 5 2 | Beep volume | Low, Mid, High | Mid |
+| 0 7 5 2 | Beep volume | Low, Mid, High, Max | Mid |
 | 0 7 5 3 | Alert tones | Off, on | On |
 | 0 7 5 4 | Arrival tone | Off, on (reaching a waypoint, GPS-12) | On |
 | 0 7 5 5 | Message sound (APRS-6.1) | Off, Ding, Mail, Packet, Droid, Pager | Packet |
@@ -30,7 +30,8 @@ No mock-up yet.
 >
 > - **SND-1** No voice prompts or recorded speech; beeps and the screen carry all feedback.
 > - **SND-2** Volume is the analog knob; the firmware has no volume control. The receive audio level into it is stock's fixed REG_48 0xB2BF (Gain2 -4.5 dB, AF DAC 15), written with every receive setup; the chip's start-up 0xB3FF is 8 dB hotter and distorted on the radio (decision 102).
-> - **SND-3** Key beep on each key press when on, at the beep volume: Low, Mid or High (0 7 5 2), DAC1 triangle levels 5, 7 and 9 (SND-11; decision 101).
+> - **SND-3** Key beep on each key press when on, at the beep volume: Low, Mid, High or Max (0 7 5 2), DAC1 triangle levels 5, 7, 9 and 11 (SND-11; decision 101).
+>     - **SND-3.1** Max is the DAC's full scale, 12 dB over High, for key beeps and alert tones. The DTMF sidetone, which the BK4829 sends on air, stays at High's level at Max, so nothing transmitted changes (proposed and implemented by whoschandler, ferrite#382; decision 526).
 > - **SND-4** A refused transmit beeps and shows the reason: a PTT's, a remote key-up's (LINK-20.3) and the Radio task's own refusals alike.
 > - **SND-5** The end tone (roger beep) is a transmit setting now: 0 8 4 and per channel (TONE-8 to TONE-12).
 > - **SND-6** An alert (SAME, DSC distress) sounds until acknowledged, when alert tones are on.
