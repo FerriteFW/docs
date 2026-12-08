@@ -30,7 +30,7 @@ The home layout *single + scope* shows a small scope strip under the active slot
 | 0 3 1 2 | Step | The tuning step list (MENU 6) | 25 kHz |
 | 0 3 1 3 | Sweep speed | 0.1–1 ms in 0.1 ms steps, then 2–10 ms | 10 ms (stock's) |
 | 0 3 1 4 | Trigger | Off, monitor, log | Off |
-| 0 3 1 5 | Waterfall row | Off, on | Off |
+| 0 3 1 5 | Waterfall row | Off, on | On |
 | 0 3 1 6 | Open band scope | Opens the scope (home: hold 1) | — |
 
 > **Spec: scope**
@@ -40,7 +40,9 @@ The home layout *single + scope* shows a small scope strip under the active slot
 > - **SCOPE-3** Keys: ◀▶ marker; knob centre by one step; digits type the centre (18 MHz and up); OK tunes the active slot to the marker and goes home; # centres on the strongest; SIDE1 monitors the marker, SIDE2 the strongest (again or BACK: sweep again); \* mode FM, NFM, AM; hold 1–9 sets the trigger line, hold 0 clears it; hold MENU the scope options (MENU-25: OK is the same key, and tunes); ▲▼ and hold \* do nothing here.
 > - **SCOPE-4** One BK4829 sweeps, the active slot's, with its audio off; the other chip and the active slot's audio are not used while sweeping. Per point, as stock (V0.27 0x08023808 / 0x080235E8): frequency set (REG_38/39), REG_30 0x0200 then 0xBFF1 (the VCO recalibration), the dwell (0 3 1 3; stock's is about 10 ms, its tick), then RSSI read (REG_67); each bar is the average of this sweep and the last. The chip gets its full receive setup once on the centre, muted; the other chip sleeps. They share nothing with the decoder waterfalls.
 > - **SCOPE-5** A sweep never switches the band relay or the chip: points that need the other chip (across 64 or 300 MHz) or the other relay state are left blank (SAFE-20).
-> - **SCOPE-6** Waterfall row (0 3 1 5): each sweep adds one 240-pixel row through the ST7789 hardware scroll. The history stays in panel memory, never in MCU RAM.
+> - **SCOPE-6** Waterfall row (0 3 1 5, on by default): each sweep adds one 240-pixel row under the graph. The history stays in panel memory, never in MCU RAM.
+>     - **SCOPE-6.1** With the waterfall on, the graph is drawn 72 px high (its base at y 122, the MHz labels under it) and the waterfall has 26 rows of 3 px (y 144–222), down to just above the marker box; off, the graph is full height (112 px) and nothing is under the labels. Bar and trigger-line heights are counted on the full graph and only drawn scaled, so the trigger (SCOPE-10) fires at the same level either way. Turning it on or off redraws the area between the header and the marker box once.
+>     - **SCOPE-6.2** The newest row is painted in place and the band wraps; the row after it is drawn dark, marking where the next one goes. Through the ST7789 hardware scroll the rows would move instead (DISP-5's target); not built yet.
 > - **SCOPE-7** Only changed bars are redrawn.
 > - **SCOPE-8** Bars are drawn above the noise floor: height is the level minus the lowest bar of the last sweep, so weak signals stand out. Bars over the trigger line are drawn red. No peak hold.
 > - **SCOPE-9** Bars 30, 60, 120 or 240 (8, 4, 2 or 1 px each); span = bars × step, step from the tuning step list.
@@ -57,7 +59,7 @@ The home layout *single + scope* shows a small scope strip under the active slot
 
 ### Status
 
-Screen built to SCOPE-1 – SCOPE-13 in the simulator (Oct 6, 2026); the mock-ups are its renders. The Radio task's sweep (SCOPE-4, SCOPE-5, SCOPE-11) built Oct 12, 2026 after it did nothing on the black radio; the bring-up log prints each sweep's time to tune the dwell down from stock's 10 ms on the bench. Not built yet: SCOPE-6's waterfall through the ST7789's hardware scroll; today the waterfall scrolls in software (DISP-5 is the target). The radio's sweep is milestone 2e. The milestone 0 gate needs an approved scope mock-up.
+Screen built to SCOPE-1 – SCOPE-13 in the simulator (Oct 6, 2026); the mock-ups are its renders. The Radio task's sweep (SCOPE-4, SCOPE-5, SCOPE-11) built Oct 12, 2026 after it did nothing on the black radio; the bring-up log prints each sweep's time to tune the dwell down from stock's 10 ms on the bench. Not built yet: SCOPE-6.2's waterfall through the ST7789's hardware scroll; today each row is painted in place and the band wraps (DISP-5 is the target). The taller waterfall, on by default (SCOPE-6.1), from galenoferreira's proposal (#292, decision 533), tried on a radio by them; in 0.9.11. The radio's sweep is milestone 2e. The milestone 0 gate needs an approved scope mock-up.
 
 
 ### Settled details

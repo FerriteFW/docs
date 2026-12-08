@@ -83,7 +83,7 @@ Zone: name (16), in "scan all", shown in ◀▶, sort by distance, resume rule, 
 | 0 3 1 2 | Scope step | The tuning step list | 25 kHz | 21 |
 | 0 3 1 3 | Sweep speed | 0.1–10 ms per point | 10 ms | 21 |
 | 0 3 1 4 | Trigger | Off, monitor, log (the line: hold a digit on the scope) | Off | 21 |
-| 0 3 1 5 | Waterfall row | Off, on | Off | 21 |
+| 0 3 1 5 | Waterfall row | Off, on | On | 21 |
 | 0 3 1 6 | Open band scope | — | — | 21 |
 | 0 3 2 | Frequency counter | — | — | 22 |
 | 0 3 3 | HF mode | Opens HF mode (no key or shortcut) | — | 20a |
@@ -167,11 +167,12 @@ No menu number; on the HF screen's options page (hold MENU). Kept in the HF stat
 | Menu | Setting | Values | Default | Ch |
 | --- | --- | --- | --- | --- |
 | 0 7 1 1 | Theme | Dark, daylight, night red, cyberpunk, colour | Dark | 31 |
-| 0 7 1 2 | Colour | The colour theme's colour: Phosphor, Amber, Aurora, Ice, Plasma, Neon, Xenon, Sodium, Radium | Phosphor | 31 |
+| 0 7 1 2 | Colour | The colour theme's colour: Phosphor, Amber, Aurora, Ice, Plasma, Neon, Xenon, Sodium, Radium, Ultraviolet | Phosphor | 31 |
 | 0 7 2 | Layout | Watch, single + scope, watch + activity | Watch | 6 |
 | 0 7 3 1 | S-meter | Bars, dBm | Bars | 31 |
 | 0 7 3 2 | Power-on text | Off, callsign, 16-character text | Callsign | 31 |
 | 0 7 3 3 | Boot screen | Logo, owner card | Logo | 5 |
+| 0 7 3 4 | Airband 8.33 | ICAO name (118.010), frequency (118.008 33) (VFO-18.3) | ICAO name | 9 |
 | 0 7 4 1 | Backlight timeout | 5 s–10 min, always on | 1 min | 31 |
 | 0 7 4 2 | Brightness | 1–10; night red keeps its own level | 7 (night red 3) | 31 |
 | 0 7 4 3 | Backlight on transmit | Off, on | On | 31 |
@@ -228,7 +229,7 @@ No menu number; on the HF screen's options page (hold MENU). Kept in the HF stat
 | 0 9 3 1 | PIN lock | Off, at power on, at power on and unlock | Off | 34 |
 | 0 9 3 2 | Channel-only mode | Off, on (hides VFO and editing) | Off | 34 |
 | 0 9 3 3 | Change PIN | 4–6 digits: the old PIN first, then the new one twice | — | 34 |
-| 0 9 4 | Region | US, Canada, UK, Europe, Australia, New Zealand, Japan, Other | None until chosen in setup | 15 |
+| 0 9 4 | Region | US, Canada, UK, Europe, Australia, New Zealand, Japan, China, Other | None until chosen in setup | 15 |
 | 0 9 5 | Squelch | Chip, software (SQL-18.3) | Chip | 12 |
 | 0 9 6 | SSB patch | Installed or not; source | — | 20a |
 | 0 9 7 1 | Run setup again | — | — | 4 |

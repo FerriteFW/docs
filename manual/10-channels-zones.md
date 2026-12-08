@@ -88,6 +88,7 @@ Per channel (hold ABC or MENU 8):
 >
 > - **CHAN-10** Each channel is in exactly one zone or none; order within a zone is channel number.
 > - **CHAN-11** ◀▶ on home skip zones with no channels and zones not marked "shown in ◀▶".
+>     - **CHAN-11.1** A zone comes back on the channel last used in it, by ◀▶ on home or OK in the zone list (CHAN-27), not on its first channel: the 8 zones used most recently are remembered (in RAM, by any slot; a power cycle forgets them, and the slot's own zone and channel are kept as before). A zone whose remembered place holds another channel now (one added, moved or deleted), or one below 18 MHz (CHAN-26), comes back on its first channel; Local isn't remembered (its order follows where you are, CHAN-34). Asked on Discord (decision 545).
 > - **CHAN-12** Deleting a zone asks first; its channels move to no zone and stay in All.
 >     - **CHAN-12.1** A slot on the deleted zone, and its copy of the channel, go to no zone too, whether the zone was deleted on the radio or from Ferrite Console (the link's `DELETE`), so a later edit of that channel doesn't write the old zone back. Decision 284.
 >     - **CHAN-12.2** A channel whose zone record is damaged or erased stays in that zone: the radio counts the zones up to the highest one a channel names, so such a zone is listed (unnamed) with its channels, never hiding them in no list at all. Nothing is written at start-up; renaming the zone writes its record, deleting it moves its channels to no zone (CHAN-12). (ferrite#170, found by the store fuzz tests.)

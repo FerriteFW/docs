@@ -40,10 +40,11 @@ What the radio decoded or received while you weren't looking. Three things, each
 
 > **Spec: event log**
 >
-> - **INBOX-6** Every decode and alert is appended to the event log ring in SPI flash (APRS: messages to you, messages to everyone (APRS-6.4) and what failed to send; the stations heard go to the heard list, APRS-3, APRS-4, not the log): time, source, frequency, slot, an ID, a position, a name (20) and text (64), 128 B a record, 992 records.
+> - **INBOX-6** Every decode and alert is appended to the event log ring in SPI flash (APRS: messages to you, messages to everyone (APRS-6.4) and what failed to send; the stations heard go to the heard list, APRS-3, APRS-4, not the log): time, source, frequency, slot, an ID, a position, a name (20) and text (64), 128 B a record, 992 records. A page longer than 64 characters takes up to four records in a row, and shows as one (DEC-4.5).
 >     - **INBOX-6.1** Each record (and each APRS message, APRS-11) also says whether its time was real when stored: stamped while the clock was UTC (from GPS), or not. An age is shown only when it is real: a UTC record while the clock is UTC again, or any record from this power-on. Anything else (stored before a restart without GPS time, every record from before this rule, or a UTC record before GPS time is back) has no age: the radio shows "earlier" and "--:--" for the time ("Before restart" on a detail page), the link sends `ago` 0xFFFFFFFF, and Ferrite Console shows "Before restart" with the CSV's time left blank. Never a guessed date. Decision 281.
+>     - **INBOX-6.2** A list that looks through the log for one source (the event log's filters and counts, the pages among the APRS messages, DEC-22, the unread count at power on) reads each record's first 14 bytes (its number, time, read mark, source and flags), not the whole 128-byte record and its CRC, and reads whole only the records it shows. The messages list counts its pages once each time the store changes, not per row or key, and stops looking once it has passed the last page. A full log (about 990 records) costs a frame in Messages under 100 ms, not the 675 ms of 0.9.10, which at a lowered core clock and a few key presses together ran past the watchdog (two users' reports, decision 544).
 > - **INBOX-7** Each record keeps its own read mark (a byte programmed from 0xFF to 0, so marking read never erases); the inbox count at power on is the unread records kept, and goes up with each new one.
->     - **INBOX-7.1** Reading an unread message from someone (Messages, APRS-32) marks its log entry read too, and the inbox count goes down with it: the newest unread APRS entry with its sender and text, among the last 64 (until Oct 22, 2026 only the log's own read did, so read messages still counted).
+>     - **INBOX-7.1** Reading an unread message from someone (Messages, APRS-32) marks its log entry read too, and the inbox count goes down with it: the newest unread APRS entry with its sender and text, among the last 64 (until Oct 22, 2026 only the log's own read did, so read messages still counted). A message read in Ferrite Pocket or Console is read the same way (LINK-52.1).
 > - **INBOX-8** When the ring wraps, the oldest go a sector at a time (31 records).
 > - **INBOX-13** A power cut during a write loses at most the record being written (and, when it was entering a used sector, that sector's 31 oldest, as the write would have); mount blanks a torn record so nothing after it is lost.
 > - **INBOX-9** The log lists newest first, with unread counts per source, and filters by source.
@@ -64,6 +65,7 @@ Toast and alert mock-ups drawn, awaiting approval (0c). Toast and confirm in 2b;
 - Rule history and comparisons with stock and nicFW (kept here so the rules state behaviour only):
   - INBOX-12: decided Oct 6, 2026.
   - INBOX-13: decided Oct 7, 2026.
+  - INBOX-6: a long page in up to four records from Dec 4, 2026 (DEC-4.5, decision 539); the record's layout is unchanged.
 
 ### Open points
 

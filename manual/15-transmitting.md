@@ -19,6 +19,7 @@ Press the slot's PTT (A, B or C) and talk; release to stop. The side connector's
 | Australia | 144–148 | — | 420–450 | 50–54 |
 | New Zealand | 144–148 | — | 430–440 | 50–54 |
 | Japan | 144–146 | — | 430–440 | 50–54 |
+| China | 144–148 | — | 430–440 | 50–54 |
 | Other (ITU common) | 144–146 | — | 430–440 | 50–52 |
 
 Every region also has 17 m (18.068–18.168), 15 m (21.0–21.45), 12 m (24.89–24.99) and 10 m (28.0–29.7). Where your licence allows less, staying inside it is your call. **Extend TX** (MENU 0 8 8 4, off) widens this to everything the calibration and hardware allow, as stock: all of 18–64 MHz, and 136–174, 200–260 and 400–520 MHz within the calibration's windows, after a one-time warning: outside the amateur bands may be illegal where you are, and you are responsible. Every band uses the calibration's power curves at the level you pick, as stock does; on 1.25 m and HF that power isn't measured yet. Nothing is blocked outright, but on the emergency frequencies (406.0–406.1, 243.0 and 121.5 MHz) the first PTT only shows "Emergency frequency. PTT again to transmit" for 5 s; a second PTT within 5 s transmits.
@@ -45,7 +46,7 @@ When transmit is refused, the screen names the reason and the menu path that fix
 | 0 8 7 | Busy lockout default | Off, on | Off |
 | 0 8 8 4 | Extend TX (0 8 8 alone in the terminal) | Off, on (warned once) | Off |
 | 0 8 8 5 | Dry TX | Off, on: off at every power-on, never stored; on the radio's keys only | Off |
-| 0 9 4 | Region | US, Canada, UK, Europe, Australia, New Zealand, Japan, Other | None until chosen in setup |
+| 0 9 4 | Region | US, Canada, UK, Europe, Australia, New Zealand, Japan, China, Other | None until chosen in setup |
 | Channel | RX only | On, off | Off |
 | Channel | Busy lockout | Off, on | Off |
 
@@ -60,7 +61,7 @@ When transmit is refused, the screen names the reason and the menu path that fix
 >     - **TX-3.1** Nothing is always blocked: on the emergency frequencies 406.0–406.1, 243.0 and 121.5 MHz (each ±25 kHz) the first PTT doesn't key and shows "Emergency frequency. PTT again to transmit" for 5 s.
 >     - **TX-3.2** A second PTT within 5 s transmits.
 >     - **TX-3.3** They lie outside the amateur bands, so in practice only Extend TX reaches them; 243.0 MHz is on the 200–300 MHz PA path, at the slot's level like the rest of it (TX-10).
-> - **TX-4** HF (18–64 MHz), as stock: the region's amateur bands there transmit: 17 m (18.068–18.168), 15 m (21.0–21.45), 12 m (24.89–24.99) and 10 m (28.0–29.7 MHz) everywhere, and 6 m at 50–54 MHz in the US, Canada, Australia, New Zealand and Japan, 50–52 MHz in the UK, Europe and Other (the national allocations; IARU Region 1's common 50–52 where countries differ). With Extend TX all of 18–64 MHz transmits, CB included (TX-41). HF always uses the HF path (chip 1, PE14) with the relay energised, the PA drive from the calibration's HF rows at the chosen level (0xF190, entry (MHz − 15)/5, at most 11), as stock. HF transmit (FM on chip 1; AM is receive only: the BK4829 has no AM modulator) works from a home slot on 18–64 MHz and from HF mode, with every rule here: region, Extend TX, calibration.
+> - **TX-4** HF (18–64 MHz), as stock: the region's amateur bands there transmit: 17 m (18.068–18.168), 15 m (21.0–21.45), 12 m (24.89–24.99) and 10 m (28.0–29.7 MHz) everywhere, and 6 m at 50–54 MHz in the US, Canada, Australia, New Zealand, Japan and China, 50–52 MHz in the UK, Europe and Other (the national allocations; IARU Region 1's common 50–52 where countries differ). With Extend TX all of 18–64 MHz transmits, CB included (TX-41). HF always uses the HF path (chip 1, PE14) with the relay energised, the PA drive from the calibration's HF rows at the chosen level (0xF190, entry (MHz − 15)/5, at most 11), as stock. HF transmit (FM on chip 1; AM is receive only: the BK4829 has no AM modulator) works from a home slot on 18–64 MHz and from HF mode, with every rule here: region, Extend TX, calibration.
 > - **TX-5** Refuse any frequency the BK4829 can't tune.
 > - **TX-6** Check the final TX frequency, after offset or split, reverse, talkaround and trims: the carrier frequency itself against the band edges, with no half-bandwidth margin (as stock, decision 97).
 > - **TX-7** The TX chip's registers are read back before the PA is driven.

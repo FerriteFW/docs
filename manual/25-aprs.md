@@ -123,7 +123,7 @@ Per channel: **APRS** flag (decode APRS while on this channel), default off.
 
 > **Spec: APRS mode**
 >
-> - **APRS-15** APRS mode (MENU 0 5 3, off by default) takes slot C: C's VFO or channel and its settings are kept aside, and C tunes to the APRS frequency (0 5 4; the region's default: US, Canada and Other 144.390, UK and Europe 144.800, Australia 145.175, New Zealand 144.575, Japan 144.640 MHz). Turning it off puts C back exactly as it was.
+> - **APRS-15** APRS mode (MENU 0 5 3, off by default) takes slot C: C's VFO or channel and its settings are kept aside, and C tunes to the APRS frequency (0 5 4; the region's default: US, Canada and Other 144.390, UK and Europe 144.800, Australia 145.175, New Zealand 144.575, Japan and China 144.640 MHz). Turning it off puts C back exactly as it was.
 >     - **APRS-15.1** The way back to the region's frequency: # on 0 5 4 (MENU-18), or # in its entry box before typing (hint "# Region default").
 >     - **APRS-15.2** APRS mode mutes C as it comes on, and at power on while it is on, when Mute speaker (APRS-2) is on: packets are decoded, not heard (APRS-21.1). \* unmutes it and turns Mute speaker off (APRS-2); turning APRS mode off unmutes it. The card shows it by the power (APRS-17.6).
 >     - **APRS-15.3** While C is the APRS slot every home layout shows it as the radio has it: FM, no tone, the APRS power, not the mode, step or tone C held before (single + scope and watch + activity showed "AM" for a C taken over from airband, ferrite#59, ferrite#120). The receiver itself is always FM there: C's whole set-up goes to the Radio task again at the takeover, the mode after the retune. Home's strip waits meanwhile (MODE-5.1).

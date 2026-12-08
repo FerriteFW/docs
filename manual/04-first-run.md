@@ -37,7 +37,7 @@ There's no arming step: after setup, transmit works on your region's amateur ban
 | Menu | Setting | Values | Default |
 | --- | --- | --- | --- |
 | 0 8 6 1 | Callsign | Text | Empty |
-| 0 9 4 | Region | US, Canada, UK, Europe, Australia, New Zealand, Japan, Other | None until chosen in setup |
+| 0 9 4 | Region | US, Canada, UK, Europe, Australia, New Zealand, Japan, China, Other | None until chosen in setup |
 | 0 8 8 4 | Extend TX | Off, on (warning shown once) | Off |
 | 0 6 5 | Time zone | UTC−12 to +14, with 30 and 45 min offsets | UTC |
 | 0 6 6 | Clock | 24 h, 12 h; from GPS on/off; manual | 24 h, from GPS |
@@ -51,14 +51,14 @@ There's no arming step: after setup, transmit works on your region's amateur ban
 >
 > - **SETUP-1** Run on first boot (no layout header) and from MENU 0 9 7 1.
 > - **SETUP-2** Eight pages in the order above; one question per page.
-> - **SETUP-3** Every page has a default and OK on it gives a working radio, except the region: all eight regions show on one screen and none is chosen until OK on one, since the region decides where you may transmit. The list (here and in 0 9 4) is Canada first, then the rest by name, Other last; the stored values don't change with the order (decision 368).
+> - **SETUP-3** Every page has a default and OK on it gives a working radio, except the region: all nine regions show on one screen and none is chosen until OK on one, since the region decides where you may transmit. The list (here and in 0 9 4) is Canada first, then the rest by name, Other last; the stored values don't change with the order (decision 368), and a new region takes the next value, so a saved one never changes (China, decision 542).
 > - **SETUP-4** OK next, BACK previous, # skips the rest with defaults kept, except on the pages you type on (callsign, owner card), where # changes the letters (KEY-12) and the hint bar says "# Mode".
 > - **SETUP-5** Each answer writes its menu setting; changing it later in the menu is the same setting.
 
 > **Spec: transmit in setup**
 >
 > - **SETUP-6** No arming step and no licence confirmation.
-> - **SETUP-7** Region sets the amateur transmit bands and defaults: a new VFO or channel's mode is wide FM in the Americas, AU and NZ and NFM in the UK, Europe, Japan and Other (the airband is NAM everywhere, VFO-4.2); weather radio and SAME in the US and Canada only (hidden elsewhere, WX-3).
+> - **SETUP-7** Region sets the amateur transmit bands and defaults: a new VFO or channel's mode is wide FM in the Americas, AU and NZ and NFM in the UK, Europe, Japan, China and Other (the airband is NAM everywhere, VFO-4.2); weather radio and SAME in the US and Canada only (hidden elsewhere, WX-3).
 > - **SETUP-8** Extend TX is off by default; turning it on shows its warning first: may be illegal where you are, can interfere with services people rely on, you're responsible for every transmission.
 > - **SETUP-9** An empty callsign is allowed; automatic transmissions stay refused until one is set.
 > - **SETUP-10** The summary shows the transmit state, that there are no channels yet, and how to add them.
