@@ -34,7 +34,7 @@ No mock-up yet.
 > - **INST-1** Install and update only through the stock bootloader; Ferrite has no update code.
 >     - **INST-1.1** A block whose reply never came is sent again. When the bootloader answers that resend E2 (block out of order), the first copy was written: Console counts the block as sent and goes on. E2 to a first send, or after a garbled-frame reply (E1), still stops the flash. Not yet seen on stock's bootloader: whether it checks the order is unchecked.
 > - **INST-2** The image carries the model tag `RT-950      ` at 0x080033E0 (the stock updater reads it) and again at 0x080037E0 (the bootloader compares it at every power-on and shows "Firmware Error!" instead of starting the app without it; found on the radio Oct 11, 2026); `btf.py` refuses images without both.
-> - **INST-3** The app lives at 0x08003000–0x080FFFFF, the bootloader's own limit; `btf.py` refuses images over 1,012 KB. Until decision 338 it stopped at 948 KB, below stock's marker sector at 0x080F0000; an image past that overwrites the marker, which the backup records first (BACKUP-12).
+> - **INST-3** The app lives at 0x08003000 and stops below stock's marker sector at 0x080F0000: at most 948 KB. The bootloader would take an image to the chip's end (0x080FFFFF, 1,012 KB; decision 338), but a 960 KB image boot-looped on the radio (ferrite#523), so until a read-back explains it the linker (`memory.x`), `btf.py pack`, `flash.py` and the update file's check refuse a Ferrite image past 948 KB. Stock images keep their own handling (BACKUP-12).
 > - **INST-4** As SAFE-3: never write the MCU option bytes.
 
 > **Spec: erasing**

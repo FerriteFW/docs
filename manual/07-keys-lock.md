@@ -71,10 +71,11 @@ No mock-up yet.
 | 0 9 1 1 | Auto lock | Off, 30 s, 1, 2, 5 min (KEY-20) | Off |
 | 0 9 1 2 | Key test | Shows each key's code, name and press type; hold BACK leaves | — |
 | 0 9 1 3 | Shortcuts | The ten hold-digit shortcuts and what each does now | — |
+| 0 9 1 4 | PTT B | Slot B, off (KEY-7.7) | Slot B |
 
 > **Spec: key map**
 >
-> - **KEY-1** One fixed map; no user assignment; a key's meaning never depends on a setting. One exception, by the layout: in single + scope, # on home pauses and resumes the strip rather than opening the quick help (MODE-5.1, decision 441; the hint bar says so).
+> - **KEY-1** One fixed map; no user assignment; a key's meaning never depends on a setting. One exception, by the layout: in single + scope, # on home pauses and resumes the strip rather than opening the quick help (MODE-5.1, decision 441; the hint bar says so). PTT B can be turned off (KEY-7.7): that takes its meaning away and gives it no other.
 > - **KEY-2** One table maps the 20 matrix codes, direct keys, PTTs, side keys and encoder to logical keys; all other code uses logical keys only.
 > - **KEY-3** Short press fires on release, under 700 ms. Long press fires while held, at 700 ms; the release after it does nothing (digits on home too: HOME-8). There is no gap between the two (stock is about 500 ms, nicFW about 1 s).
 > - **KEY-4** ▲▼◀▶ and the knob repeat at 10 per second after 400 ms held (a hold on the broadcast VFO steps one band only, BCR-25.1).
@@ -82,11 +83,12 @@ No mock-up yet.
 > - **KEY-6** Keys typed ahead are buffered and never dropped while a screen draws.
 > - **KEY-7** Which PTT keys which slot.
 >     - **KEY-7.1** PTT A transmits on the active slot.
->     - **KEY-7.2** PTT B transmits on slot B.
+>     - **KEY-7.2** PTT B transmits on slot B (0 9 1 4 at Slot B, the default; KEY-7.7).
 >     - **KEY-7.3** From any screen, a PTT goes home first.
 >     - **KEY-7.4** The side-connector PTT transmits on the active slot.
 >     - **KEY-7.5** There is no PTT C: slot C transmits from PTT A when it is the active slot.
 >     - **KEY-7.6** The exceptions: HF mode transmits in place (HF-23), the band scope transmits on the signal it monitors (SCOPE-12), a PTT that would key the APRS slot opens a message (APRS-18), and while home's quick menu is up PTT A and PTT B are its keys and never transmit (HOME-17).
+>     - **KEY-7.7** PTT B (0 9 1 4): Slot B (the default) transmits on slot B as KEY-7.2; Off makes PTT B do nothing, on every screen: it doesn't transmit, wake a dark screen, or end a remote transmission (LINK-20). The quick menu still uses it for night red (HOME-17), which never transmits. A press that started with Slot B ends as one (its release unkeys, TX-25) even if the setting changed meanwhile. A remote key-up of slot B from Console (LINK-20) is not PTT B and still works. No other choices for now (decision 559, ferrite#450).
 > - **KEY-8** As SAFE-14: a PTT held at power-on is ignored until released.
 > - **KEY-9** The hint bar names what \*, # and MENU do on the current screen: at most three key + label pairs (four don't fit 240 px), the screen's own keys before the universal BACK.
 > - **KEY-10** Every long press is also reachable from a visible screen or list.
@@ -150,6 +152,7 @@ No mock-up. Key identity from the key test (roadmap 1a, 1c); lock in 2g. Done wh
 - Rule history and comparisons with stock and nicFW (kept here so the rules state behaviour only):
   - KEY-3: decided Oct 7, 2026. Changed Oct 12, 2026: hold 0 on home acted at its release (HOME-16, decision 108); undone Oct 13, 2026 (decision 109).
   - KEY-7: decision 77; nicFW's PTT keys the active VFO, and stock's PF1 can be set to PTT C. Changed Oct 13, 2026 (decision 109): the quick menu's PTT keys (HOME-17).
+  - KEY-7.7: decided Dec 9, 2026 (decision 559, ferrite#450): a user wanted a single PTT, with the second disabled. Stock's PTT B always keys its B side.
   - KEY-21: decided Oct 7, 2026; nicFW's Function menu does the same for its assignable functions; ours stays the fixed ten.
   - KEY-22: decided Oct 7, 2026, decision 77; Stock's PF1 long is the spectrum; nicFW puts its fast scanner on an assignable hold.
   - KEY-23: decided Oct 14, 2026 (user, decision 159). Hold V/M saved a VFO (VFO-9) and copied a channel (VFO-23), and hold 9 opened the zones. A deviation from stock: stock's factory hold 9 is ZONE SELECT (decision 39) and its hold V/M is APRS (the stock manual; the decompile's code-2 action is still undecoded); nicFW's V/M hold is assignable with no documented default, and its "Chan 2 VFO" a function.

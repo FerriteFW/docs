@@ -178,12 +178,15 @@ No menu number; on the HF screen's options page (hold MENU). Kept in the HF stat
 | 0 7 4 3 | Backlight on transmit | Off, on | On | 31 |
 | 0 7 4 4 | Wake on | Keys; keys and RX; keys, RX and TX | Keys and RX | 31 |
 | 0 7 4 5 | Key light | Off, with the screen, on key press, always | With the screen | 31 |
+| 0 7 4 6 | Dim | Off, on (DISP-15.8) | Off | 31 |
+| 0 7 4 7 | Dark after | Never, 1, 5, 15, 30 min, 1 h (with Dim on) | Never | 31 |
 | 0 7 5 1 | Key beep | Off, on | On | 32 |
 | 0 7 5 2 | Beep volume | Low, Mid, High, Max | Mid | 32 |
 | 0 7 5 3 | Alert tones | Off, on | On | 32 |
 | 0 7 5 4 | Arrival tone | Off, on | On | 28 |
 | 0 7 5 5 | Message sound | Off, Ding, Mail, Packet, Droid, Pager | Packet | 25 |
 | 0 7 5 6 | Message volume | Low, mid, high, max | Max | 25 |
+| 0 7 5 7 | Talk permit | Off, on (its editor) | Off | 16 |
 | 0 7 6 | LEDs | Off; RX and TX; RX, TX, heartbeat | RX, TX, heartbeat | 31 |
 | 0 7 7 | Power saving | (list) | | 33 |
 | 0 7 7 1 | Battery Save | Off, 1, 2, 3 | 1 | 33 |
@@ -215,6 +218,10 @@ No menu number; on the HF screen's options page (hold MENU). Kept in the HF stat
 | 0 8 8 3 | Phase | 55 Hz, 120°, 180°, 240° | 55 Hz | 16 |
 | 0 8 8 4 | Extend TX (`0 8 8` alone in the terminal) | Off, on (warned once). Emergency frequencies (406, 243.0, 121.5 MHz) need a second PTT within 5 s | Off | 15 |
 | 0 8 8 5 | Dry TX (TX-48) | Off, on: the PA drive held at 0 on every key-up; off at every power-on, never stored, on the radio's own keys only | Off | 15 |
+| 0 8 8 6 | TX high-pass (SND-15) | Off, on: in anyway with a CTCSS/DCS | On | 32 |
+| 0 8 8 7 | Pre-emphasis (SND-15) | Off, on | On | 32 |
+| 0 8 8 8 | RX high-pass (SND-15) | Off, on: in anyway with a receive tone or tail removal | On | 32 |
+| 0 8 8 9 | De-emphasis (SND-15) | Off, on | On | 32 |
 
 ### 0 9 System
 
@@ -223,13 +230,14 @@ No menu number; on the HF screen's options page (hold MENU). Kept in the HF stat
 | 0 9 1 1 | Auto lock | Off, 30 s, 1, 2, 5 min (KEY-20) | Off | 7 |
 | 0 9 1 2 | Key test | — | — | 7 |
 | 0 9 1 3 | Shortcuts | — | — | 7 |
+| 0 9 1 4 | PTT B | Slot B, off (KEY-7.7) | Slot B | 7 |
 | 0 9 2 1 | Bluetooth | Off, on | Off | 29 |
 | 0 9 2 2 | Link status | View | — | 29 |
 | 0 9 2 3 | Cable port | Auto, link, terminal (KISS is 0 5 3's, on 0 5 8's port) | Auto | 37 |
 | 0 9 3 1 | PIN lock | Off, at power on, at power on and unlock | Off | 34 |
 | 0 9 3 2 | Channel-only mode | Off, on (hides VFO and editing) | Off | 34 |
 | 0 9 3 3 | Change PIN | 4–6 digits: the old PIN first, then the new one twice | — | 34 |
-| 0 9 4 | Region | US, Canada, UK, Europe, Australia, New Zealand, Japan, China, Other | None until chosen in setup | 15 |
+| 0 9 4 | Region | US, Canada, UK, Europe, Australia, New Zealand, Japan, China, Latin America, Philippines, Other | None until chosen in setup | 15 |
 | 0 9 5 | Squelch | Chip, software (SQL-18.3) | Chip | 12 |
 | 0 9 6 | SSB patch | Installed or not; source | — | 20a |
 | 0 9 7 1 | Run setup again | — | — | 4 |

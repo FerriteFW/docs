@@ -32,6 +32,7 @@ No mock-up yet.
 > - **DTMF-11** While keyed, MENU, ▲, ▼ and BACK send A, B, C and D live, as nicFW puts A–D on its four non-digit keys.
 > - **DTMF-12** Each DTMF memory has a name of up to 10 characters (# in the list; "Link on", "IRLP 3500"), shown in the list and the dialer's header; clearing a memory clears its name. Names are 16 records of 12 B after the memories (0x041F00). The memories and their names are read and written over the link (LINK-56).
 > - **DTMF-13** The dialer's Send keys like PTT (the same checks, not on an emergency frequency), hands the digits to the Radio task, which waits the first digit delay and sends each at the speed (DTMF-3), then unkeys through the UI; no end tone or CW ID follows (TONE-11). 0 8 5 3 steps 50–200 ms by 10, 0 8 5 5 0–1000 ms by 50.
+> - **DTMF-14** In the memories list (0 8 5 2) a number picks a memory, as digits pick in every list (MENU-5): 1–9 the first nine, 0 the 10th, and 1 then 0–6 the 10th to 16th, however fast it's typed; OK opens the one picked (ferrite#486).
 > - **DTMF-8** DTMF sidetone (0 8 5 4, on by default): the digits being sent are heard on the speaker at the beep volume (0 7 5 2).
 
 ### Under the hood

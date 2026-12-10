@@ -12,7 +12,7 @@ How every screen looks: frame, fonts, colours, backlight and LEDs. Looks may cha
 | Pick the colour theme's colour | MENU 0 7 1 2 |
 | Change home layout (chapter 6) | MENU 0 7 2 |
 | S-meter style, power-on message, boot screen | MENU 0 7 3 |
-| Set backlight timeout, brightness, light on transmit, what wakes the screen, the keypad light | MENU 0 7 4 |
+| Set backlight timeout, brightness, light on transmit, what wakes the screen, the keypad light, dim instead of dark | MENU 0 7 4 |
 | Set the LEDs (and the battery heartbeat) | MENU 0 7 6 |
 
 ### Screens
@@ -42,6 +42,8 @@ How every screen looks: frame, fonts, colours, backlight and LEDs. Looks may cha
 | 0 7 4 3 | Backlight on transmit | Off, on | On |
 | 0 7 4 4 | Wake on | Keys; keys and RX; keys, RX and TX | Keys and RX |
 | 0 7 4 5 | Key light | Off, with the screen, on key press, always | With the screen |
+| 0 7 4 6 | Dim | Off, on (DISP-15.8) | Off |
+| 0 7 4 7 | Dark after | Never, 1, 5, 15, 30 min, 1 h (with Dim on, DISP-15.9) | Never |
 | 0 7 6 | LEDs | Off; RX and TX; RX, TX, heartbeat (DISP-21) | RX, TX, heartbeat |
 
 > **Spec: frame**
@@ -80,6 +82,8 @@ How every screen looks: frame, fonts, colours, backlight and LEDs. Looks may cha
 >     - **DISP-15.5** Broadcast FM isn't receiving here: it never wakes the screen or lights the LED.
 >     - **DISP-15.6** Auto power off counts receiving and transmitting whatever 0 7 4 4 says.
 >     - **DISP-15.7** The APRS slot receiving (APRS mode's C, and a slot deferring to it, APRS-21.2) never wakes the screen or holds it lit, whatever 0 7 4 4 says: on a busy APRS channel packets come every few seconds and would keep the backlight on (decision 255). A message to us (APRS-6) wakes it as receive would, with "keys and RX" or "keys, RX and TX". Auto power off still counts it (DISP-15.6); the receive LED is unchanged.
+>     - **DISP-15.8** Dim (0 7 4 6, off by default): when the backlight timeout runs out the screen dims to brightness level 1's duty (4.5 %, DISP-16) instead of going dark. It stays drawn and the panel stays awake; the keypad light goes out as it does with a dark screen, and the LED heartbeat (DISP-21) waits for dark. Whatever wakes a dark screen (DISP-15.1 to DISP-15.4) brings back full brightness, and a key or knob step that does it only wakes, as from dark. Dimmed holds the MCU's fast clock no more than dark does (PWR-26.1). Off: the timeout darkens the screen as before. (Decision 560, ferrite#346.)
+>     - **DISP-15.9** Dark after (0 7 4 7, with Dim on; greyed otherwise): how long the screen stays dimmed before it goes dark, counted from the dim: never (the default), 1, 5, 15 or 30 minutes, or 1 hour. A wake from dark is as DISP-15.1. (Decision 560.)
 > - **DISP-16** Brightness 1–10 (0 7 4 2).
 >     - **DISP-16.1** Brightness 1–10 (0 7 4 2, default 7) dims the backlight, and the keypad light with it (DISP-22), by PWM (DISP-23): the steps on a geometric curve (each about 1.41 times the last): 4.5, 6.5, 9, 12.5, 18, 25, 35.5, 50, 71 and 100 % duty. Dark is 0.
 >     - **DISP-16.2** 10 is full on, 1 the dimmest still readable indoors, and the steps look even.
@@ -125,6 +129,7 @@ Dark theme, fonts and logo approved (0a, 0b); daylight boards drawn, awaiting ap
   - DISP-18: decided Oct 4, 2026. Changed Oct 13, 2026 (decision 109): night red on the quick menu's PTT B. Changed Oct 15, 2026 (user, decision 186): night red strict, red or black only (it turned every colour into red at its own brightness, so surfaces and cards were dark-red fills), as the owner's strict mock-up. Changed Oct 15, 2026 (user, decision 188): the cyberpunk theme.
   - DISP-18.2: decided Dec 1, 2026 (decision 527): proposed and implemented by whoschandler (ferrite#381).
   - DISP-8: changed Oct 15, 2026 (decisions 186, 188): night red's secondary text is full red too; cyberpunk meets 4.5:1. Changed Dec 1, 2026 (decision 527): the colour theme in each of its colours meets it too.
+  - DISP-15.8, DISP-15.9: decided Dec 9, 2026 (decision 560, ferrite#346): a user keeps the screen on to see the channels and dims it to save power. Neither stock nor nicFW dims on a timeout.
   - DISP-19: decided Oct 6, 2026.
   - DISP-20: decided Oct 6, 2026.
   - DISP-21: decided Oct 6, 2026.

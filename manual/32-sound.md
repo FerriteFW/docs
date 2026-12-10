@@ -7,6 +7,7 @@ Beeps and tones that confirm what the radio did, and what reaches the speaker. T
 ### Using it
 
 - **Volume:** the knob on top (it is also the power switch). It's analog.
+- **Audio filters:** MENU 0 8 8 6 to 0 8 8 9 turn the radio chip's own voice filters off or on: the 300 Hz high-pass and pre-emphasis on transmit, the 300 Hz high-pass and de-emphasis on receive. All on is stock's sound; with a high-pass off voice has more bass.
 - **Beeps:** MENU 0 7 5: key beep, beep volume, alert tones, arrival tone (at a waypoint, GPS-12). The end tone (roger beep) is under Transmit, 0 8 4, and the DTMF sidetone under DTMF, 0 8 5 4.
 - **Speaker-mic:** plugs into the side connector. Grounding its mute pin silences the internal speaker and mic; the Status page's Speaker mic row says Connected while it's in.
 - **Never** use an adapter that grounds a speaker output (Kenwood-style): the bridge amp burns out.
@@ -25,6 +26,11 @@ No mock-up yet.
 | 0 7 5 4 | Arrival tone | Off, on (reaching a waypoint, GPS-12) | On |
 | 0 7 5 5 | Message sound (APRS-6.1) | Off, Ding, Mail, Packet, Droid, Pager | Packet |
 | 0 7 5 6 | Message volume (APRS-6.2) | Low, mid, high, max | Max |
+| 0 8 8 6 | TX high-pass (SND-15) | Off, on | On |
+| 0 8 8 7 | Pre-emphasis (SND-15) | Off, on | On |
+| 0 8 8 8 | RX high-pass (SND-15) | Off, on | On |
+| 0 8 8 9 | De-emphasis (SND-15) | Off, on | On |
+| 0 7 5 7 | Talk permit (TONE-21) | Off, on; its editor: six steps of pitch and length | Off |
 
 > **Spec: sound**
 >
@@ -52,6 +58,11 @@ No mock-up yet.
 > - **SND-13** While audio is playing (the speaker on for a slot heard, the broadcast or HF mode), key beeps and the refusal beep are skipped. The alert tone (SND-6) still sounds, clean: the radio audio (the BK4829s and the SI4732, broadcast or HF) is muted under each tone and comes back after it, and the amp stays on. With nothing playing, beeps are as SND-11.
 > - **SND-14** The cable's transmit pin (PC10, UART4 TX, the side connector's pin 11) is a GPIO output held high from reset, as stock's init drives it: Radtel speaker mics take their mic bias from it. The link task then puts it on the UART, which idles high, and it stays there whether or not a speaker mic is connected: the cable always answers, as stock answers its programming software (stock switches PC10 to the UART for it whatever PC15 says). Nothing is sent while keyed (TX-43; with Dry TX on it is, and the PA is off), so the bias is steady through every key-up. Never driven low. Decision 535 (it replaced decision 146's quiet cable: a radio that took a programming cable for a speaker mic couldn't answer Console, ferrite#421).
 >     - **SND-14.1** Some speaker mics are quiet on this radio, and the firmware can only add gain: the radio's own mic bias on the connector's mic pin (pin 2) is weak, about 70–80 mV, while Radtel's speaker mics that take their bias from pin 11 get a steady 3.3 V (SND-14). On black with a Radtel speaker mic (Nov 24, 2026), pin 11 stayed high through every key-up, yet speech at Mic gain 12 peaked near 1 kHz of deviation and barely rose above the hiss: that mic takes too little bias. More Mic gain (10–12, VOX-15.3) helps and adds hiss with it; the real fix is a mic powered from pin 11, or the known mod (5.1 kΩ from pin 11 to the mic). (ferrite#180.)
+>
+> - **SND-15** The BK4829's own voice filters, each on (stock's, the default) or off, for FM voice: 0 8 8 6 the transmit 300 Hz high-pass (REG_2B bit 2), 0 8 8 7 transmit pre-emphasis (bit 0), 0 8 8 8 the receive 300 Hz high-pass (bit 10), 0 8 8 9 receive de-emphasis (bit 8); a bit set turns its filter off (the register table). No other bits change and no DSP is added. Proposed and first implemented by doccodyblue (DG7LAN) as TX and RX bass (ferrite#371; decision 561, ferrite#377).
+>     - **SND-15.1** Transmit: taken at each voice key-up. With a CTCSS or DCS on the key-up the high-pass stays in whatever 0 8 8 6 says: it keeps the voice's low end out of the tone's band, where it makes decoders drop out (talk-off). A sub-tone that comes on while keyed (a satellite's access tone, SAT-10) puts it back at once. Pre-emphasis follows 0 8 8 7 with or without a sub-tone. 0 8 8 6 and 0 8 8 7 are greyed in a receive-only build.
+>     - **SND-15.2** Receive: a change applies at once to each chip receiving a slot's voice FM, by those bits alone (no retune, no click); others take it at their next tune. With a receive tone (CTCSS or DCS) or tail elimination the high-pass stays in whatever 0 8 8 8 says: it keeps the tone and the 55 Hz tail out of the speaker. De-emphasis follows 0 8 8 9 either way.
+>     - **SND-15.3** Only voice FM on the home slots. AM keeps its own REG_2B (0x0500), the APRS slot its data set-up (APRS-55), a data key-up its own (APRS, KISS, the bench), and the crossband repeater, the band scope, satellite mode, ACARS and HF mode stock's filters.
 
 ### Under the hood
 
@@ -69,6 +80,7 @@ No mock-up. Speaker on squelch in 1e; roger beep in 4b. The speaker-mic detect (
   - SND-14: decision 146, Oct 13, 2026 (bench: the speaker mic keyed Ferrite but sent no audio; stock's PC10 is OUT-PP high, `analysis/speaker_mic_tx.md`); the quiet cable taken out by decision 535, Dec 3, 2026.
   - SND-12: decision 116, Oct 13, 2026. Stock V0.27: boot check 0x0801BE54, poll 0x08010290 in one of the main loop's ten 1 ms slots (0x0800CFBC, dispatched from the SysTick flag), so every 10 ms; its count at 0x200001E5 is cleared by an agreeing reading, and the fourth disagreeing one changes flag 0x2000A3B4[0x4B]. Ferrite's input task reads it with the keys, every 10 ms; the Radio task, which owns the audio pins, switches PE1 and holds PB8.
 - Rule history and comparisons with stock and nicFW (kept here so the rules state behaviour only):
+  - SND-15: decided Dec 9, 2026 (decision 561, ferrite#377, superseding ferrite#371's TX bass and RX bass). Stock writes REG_2B 0x0000 in FM (every filter on) and 0x0500 in AM (`analysis/audio_path.md`), and has no setting for them.
   - SND-11: decided Oct 7, 2026; changed Oct 12, 2026 (decision 100): stock's key beeps are DAC1 clips, not the BK4829 generator.
   - SND-4: built Oct 15, 2026 (decision 164): until then no transmit refusal beeped (the refused screen's comment said the Radio task beeped; it didn't); the UI test caught it on a remote key-up (PE4 never on). The refused screen's readback counts the refusal beeps (`beeps=`), as the 80 ms beep is over before a `gpio` sample over the link.
 

@@ -23,7 +23,7 @@ No mock-up yet. There is no update screen: the bootloader does the update.
 
 > **Spec: image**
 >
-> - **UPD-1** The image runs from 0x08003000 and is at most 1,012 KB, to the chip's end at 0x080FFFFF (decision 338). Past 948 KB it covers stock's marker sector at 0x080F0000, which the backup records (BACKUP-12).
+> - **UPD-1** The image runs from 0x08003000 and is at most 948 KB, ending below stock's marker sector at 0x080F0000 (INST-3; ferrite#523). The bootloader's own limit is 1,012 KB, to the chip's end (decision 338), but an image past 948 KB has not run.
 > - **UPD-2** The image carries the model tag `RT-950      ` at 0x3E0 and 0x7E0 (INST-2).
 > - **UPD-3** `.BTF`: first 1 KB plain, key block, the rest encrypted; zero key; last block plain; padded with 0xFF to whole 1 KB blocks.
 > - **UPD-4** `btf.py` and `flash.py` refuse an image that fails a check: stack pointer, Thumb reset vector inside the image, model tag, size.

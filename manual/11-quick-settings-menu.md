@@ -29,7 +29,7 @@ MENU opens the active slot's nine settings. MENU 0 opens everything else. Every 
 | 0 5 | APRS | Heard, messages, APRS mode (Off, Tracker, On, KISS, Pager), frequency, my station, beacon, digipeat, KISS TNC, Advanced (path, TX delay, TX level, FX.25, mute speaker) |
 | 0 6 | GPS and time | GPS, position, coordinate format, units, time zone, clock, waypoints, GPS during RX/TX, fixed position |
 | 0 7 | Display, sound, power | Theme, home layout, display, backlight, sounds, LEDs, Battery Save, auto power off, menu timeout |
-| 0 8 | Transmit | Timeout, VOX, mic gain, end tone, DTMF, callsign and ID, busy lockout default, Advanced (subtone level, tail elimination, Extend TX, Dry TX) |
+| 0 8 | Transmit | Timeout, VOX, mic gain, end tone, DTMF, callsign and ID, busy lockout default, Advanced (subtone level, tail elimination, Extend TX, Dry TX, the audio filters) |
 | 0 9 | System | Keys and lock, connections, PIN and lock, region, squelch tail, SSB patch, setup and reset, about, Advanced (advanced squelch, discriminator, calibration and trims, debug console, cable log, terminal colour) |
 
 Every value is in Appendix A.
