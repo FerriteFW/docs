@@ -12,7 +12,7 @@ Relays between a VHF and a UHF slot, both ways: what one side hears, the other t
 
 While running, watch, scan, APRS and Battery Save pause. A pass that times out won't pass again until its signal drops.
 
-From a PC or phone on the link (the cable or Bluetooth), `xb start` starts it and `xb stop` stops it, in every build (the terminal, or the link's `CMD`), with the same checks as #; remote keys can press # on its start page too. The radio then shows the repeater's screen, and a key pressed on the radio stops it.
+From a PC or phone on the link (the cable or Bluetooth), `xb start` starts it and `xb stop` stops it in bench builds (the terminal, or the link's `CMD`; user builds have no line commands, decision 347), with the same checks as #; in every build, remote keys can press # on its start page. The radio then shows the repeater's screen, and a key pressed on the radio stops it.
 
 ### Screens
 
@@ -61,7 +61,7 @@ From a PC or phone on the link (the cable or Bluetooth), `xb start` starts it an
 > **Spec: from the link**
 >
 > - **XB-20** The link may start and stop the repeater, in every build, over the cable or Bluetooth, never with fewer checks than the radio's own # (decision 161).
->     - **XB-20.1** `xb start` (the terminal, and the link's `CMD`, LINK-34) opens the repeater's start page over home from wherever the radio is and starts it as # does: XB-2's checks, a refusal answered with the start page's reason (the radio shows it too) and nothing started. Refused while the radio transmits, while a modal screen is up (the PIN at power on, power off, a link write), in channel-only mode (PIN-5), and when already running. `xb stop` stops it as a key does; `xb` says whether it runs, its two sides and who started it.
+>     - **XB-20.1** `xb start` (bench builds: the terminal, and the link's `CMD`, LINK-34) opens the repeater's start page over home from wherever the radio is and starts it as # does: XB-2's checks, a refusal answered with the start page's reason (the radio shows it too) and nothing started. Refused while the radio transmits, while a modal screen is up (the PIN at power on, power off, a link write), in channel-only mode (PIN-5), and when already running. `xb stop` stops it as a key does; `xb` says whether it runs, its two sides and who started it.
 >     - **XB-20.2** Remote keys start it as the radio's keys do: # on its start page (the one thing a remote key may start that transmits, LINK-19).
 >     - **XB-20.3** Over Bluetooth only past the PIN while a PIN lock is on (LINK-30), as every request; `xb start` and `xb stop` are writes, `xb` alone a read (TERM-25).
 >     - **XB-20.4** While it runs the radio shows its screen, whoever started it; leaving the screen stops it (MODE-1).

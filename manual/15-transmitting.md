@@ -108,6 +108,7 @@ When transmit is refused, the screen names the reason and the menu path that fix
 >     - **TX-20.4** Refuse the same way when the calibration or hardware check failed.
 >     - **TX-20.5** Each refusal beeps.
 >     - **TX-20.6** A slot in WFM (broadcast FM on the SI4732, BCR-33) refuses as AM does, saying why: "WFM is broadcast FM, receive only. For 25 kHz two-way FM pick FM, for 12.5 kHz NFM.", with MENU 3 Mode as the fix (the toast: "WFM is broadcast: RX only"). It said "Receive only here", HF mode's words. Decision 417.
+>     - **TX-20.7** The refused screen's reason and the line before its fix come from the text pack (UPD-22, decision 571). Without the pack the reason reads "TX refused (code N)", N the refusal's place in `txplan::Refusal` counted from 0 (code 12: AM is receive only), and the line before the fix is left out; the refusal, its beep and its fix chip are the same.
 > - **TX-21** Busy lockout is on or off, as nicFW: on refuses PTT while the channel's squelch is open (a carrier); there is no wrong-tone mode (the record keeps its one bit).
 >     - **TX-21.1** Busy lockout default (0 8 7) is the three VFOs' busy lockout, set on all of them as it changes, and a new channel's from Add repeater or HF mode; a channel saved from a VFO takes the VFO's. Channels keep their own.
 > - **TX-22** While keyed: the red LED and the Transmit screen.

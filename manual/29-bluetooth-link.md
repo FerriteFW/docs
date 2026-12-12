@@ -36,8 +36,7 @@ No mock-up yet.
 | 0 9 2 1 | Bluetooth | Off, on | Off |
 | 0 9 2 2 | Link status | View | — |
 | 0 9 2 3 | Cable port (chapter 37) | Auto, link, terminal | Auto |
-| 0 9 9 5 | Cable log (chapter 37) | Off, on | Off |
-| 0 9 9 3 | Terminal colour (chapter 37) | Off, on | Off |
+| 0 9 9 4 | Cable log (chapter 37; bench builds only) | Off, on | Off |
 
 > **Spec: protocol**
 >
@@ -65,7 +64,7 @@ No mock-up yet.
 >   - Writes go one port at a time: a `WRITE`, `WRITE_MANY`, `DELETE` or `BEGIN` from one port while the other is mid-write (a write session between `BEGIN` and `END`, or a record half sent) answers `busy`; reads go on.
 >   - Remote PTT has one keyer (LINK-20): the port that keyed. The other port's key-up and keepalives answer `invalid` ("keyed from the other port") and don't hold the transmission; its `KEY` off still unkeys (stopping is always allowed). Keepalives are per session: the keyer's must keep coming. A session starting over ends only its own transmission and the remote keys it holds; remote keys held from one port make the other's `busy` until let go.
 >   - The firmware's debug requests (`CMD`'s `bk`, `mem`, `bt` ...) go one at a time; another waits for the answer (at most 2.5 s).
->   - The VT100 terminal stays single, held by one port at a time: the cable always takes it (physical access, LINK-7; also the way back from a phone that left it open), Bluetooth when the cable's terminal is closed; meanwhile Bluetooth's terminal bytes are dropped. A link session never takes or blocks the terminal. (One terminal: a second screen state costs RAM, and `CMD` runs the same commands on either port.)
+>   - The terminal (the bench builds' command line, chapter 37) stays single, held by one port at a time: the cable always takes it (physical access, LINK-7; also the way back from a phone that left it open), Bluetooth when the cable's terminal is closed; meanwhile Bluetooth's terminal bytes are dropped. A link session never takes or blocks the terminal. (One terminal: a second state costs RAM, and `CMD` runs the same commands on either port.) A user build has no terminal: a typed Enter on either port gets one line pointing to Ferrite Console (TERM-2).
 >   - KISS needs neither, so it runs on its port beside the other (KISS-6).
 >   - On Bluetooth the terminal and the link each ask for the radio's PIN while a PIN lock is on (LINK-30); the PIN given lasts for that connection.
 >   - `BAUD` never applies to Bluetooth (LINK-15). (Decision 90, Oct 8, 2026, held one terminal and one session for both ports; decision 152 gives each port its session, about 0.8 KB of RAM.)

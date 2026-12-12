@@ -127,7 +127,7 @@ Layout 3, the chip by address (4 KB sectors; never written: calibration and the 
 | 0x00C000 | 8 KB | Free: config growth | 0x1C0000 | 512 KB | Language packs (planned) |
 | 0x00E000 | 4 KB | Migration mark (decision 339) |
 | 0x00F000 | 4 KB | Factory calibration: never written | 0x240000 | 256 KB | Boot animation and screens (planned) |
-| 0x010000 | 256 KB | Channels: 4,000 (63 a sector) | 0x280000 | 256 KB | Fonts (planned) |
+| 0x010000 | 256 KB | Channels: 4,000 (63 a sector) | 0x280000 | 256 KB | Fonts: the channel-name fonts (`names.bin`, UPD-31), the rest planned |
 | 0x050000 | 20 KB | Zones: 512 (127 a sector) | 0x2C0000 | 128 KB | Event log ring: 992 |
 | 0x055000 | 12 KB | APRS settings and quick messages, A and B (and a spare sector) | 0x2E0000 | 128 KB | Scratch ring (32 sectors) |
 | | | | 0x300000 | 1 MB | Update area: never written |

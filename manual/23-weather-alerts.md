@@ -47,6 +47,7 @@ The old Open weather radio item is gone with the weather screen: the WX channels
 > - **WX-9** Alerts are the only events that take over the screen; other decodes show a toast (INBOX-2, INBOX-1).
 > - **WX-11** Battery Save is not paused for SAME: the receiver keeps its sleep cycle and catches one of the three header bursts (to confirm on the bench that a header decodes from sleep at each level).
 > - **WX-10** Location codes: up to 8, FIPS (US) or Canada's CLC codes; a warning matches when any of its areas is in the list.
+> - **WX-12** The event log's detail for a SAME header names its event from the alert screen's own table, the same 28 events, each word capitalized ("Required Weekly Test", "Flash Flood Watch"); a code the table doesn't have, or a header without one, reads "Alert". (Until Dec 10, 2026 the log had its own table of 14 and showed "Alert" for the rest.)
 
 ### Under the hood
 

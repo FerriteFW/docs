@@ -245,9 +245,8 @@ No menu number; on the HF screen's options page (hold MENU). Kept in the HF stat
 | 0 9 8 | About, help, self-test | View; ◀▶ pages through Help (HELP-1) | — | 36 |
 | 0 9 9 1 | Advanced squelch | Per band: noise open, noise ceiling, RSSI open, glitch, hysteresis | Table values | 12 |
 | 0 9 9 2 | Calibration | View only | — | 35 |
-| 0 9 9 3 | Terminal colour | Off, on | Off | 37 |
-| 0 9 9 4 | MCU clock | Dynamic, fixed (PWR-26.5) | Dynamic | 33 |
-| 0 9 9 5 | Cable log | Off, on (bench builds only, TERM-28) | Off | 37 |
+| 0 9 9 3 | MCU clock | Dynamic, fixed (PWR-26.5) | Dynamic | 33 |
+| 0 9 9 4 | Cable log | Off, on (bench builds only, TERM-28) | Off | 37 |
 
 Weather alerts have three items, with no Open weather radio (weather radio is channels now, WX-1).
 
