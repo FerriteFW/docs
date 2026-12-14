@@ -47,6 +47,7 @@ Listen on two or three slots at once, and answer on whichever is heard.
 > - **WATCH-16** Watched slots pause while any slot transmits. After the unkey, watch stays paused until the active slot has been quiet for 30 s or a key is pressed, so the reply on your frequency isn't missed; a longer # pause (WATCH-6) is left as it is.
 >     - **WATCH-16.1** The APRS slot (APRS mode, KISS or beacons holding C) keeps listening through that pause and through a # pause: on its own chip, or taking its turns beside the active slot on a shared one (as 0 5 9 7 says). Its card never reads "paused". Only while keyed does the active slot have a chip alone. Before this, every voice transmission left APRS deaf for at least 30 s (Alex, Oct 27: "deaf for 30s?!?! that cant be right"; decision 297).
 >     - **WATCH-16.2** While the watch leaves the APRS slot out (another slot transmitting, a relay cancel, WATCH-11), its card says "paused" in amber, so nobody expects packets meanwhile (Alex, Oct 27: "we should also show that the APRS rx is paused"). The readback's card `state="paused"`.
+>     - **WATCH-16.3** The pause keeps listening on the slot that transmitted as well as the active one (where it is watched), and its 30 s count quiet on both: after PTT B (B keyed, A active) the reply comes on B. Before, the pause kept the active slot alone, so the slot just used was the one paused (a Discord report on 0.9.12, ferrite#555). Tests: `pause_after_ptt_b_keeps_b` (ferrite-core's watch), `pause_after_ptt_b_waits_for_quiet_on_b` (ferrite-app).
 
 > **Spec: relay rule**
 >

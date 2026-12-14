@@ -36,6 +36,7 @@ No mock-up yet.
 > - **PIN-3** Three wrong entries: wait 30 s, always 30 s; the right PIN clears the count. A power cycle undoes neither the count nor the wait: switched off during the wait, the radio waits the whole 30 s again at the next power-on (counted only while it is on, never more than 30 s). A settings restore or "Install again" keeps them, as it keeps the PIN (LINK-5).
 > - **PIN-4** A settings reset clears the PIN.
 > - **PIN-10** 0 9 3 1 PIN lock and 0 9 3 3 Change PIN are two items. Choosing a lock mode with no PIN set opens PIN entry first; turning the lock off asks for the PIN; Change PIN asks for the old PIN when there is one, then the new one twice (a mismatch starts the new one again). Wrong PINs count toward PIN-3 here too.
+> - **PIN-11** Until the power-on PIN is right (ferrite#604, reported on 0.9.13): every slot is muted, so nothing received reaches the speaker (the slots still receive, as with quick mute, HOME-15), and APRS sends nothing (no beacon, ack or digipeat). Both come back as soon as it is unlocked.
 
 > **Spec: channel-only**
 >
