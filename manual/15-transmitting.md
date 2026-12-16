@@ -175,10 +175,11 @@ When transmit is refused, the screen names the reason and the menu path that fix
 >
 > - **TX-30** Every transmission has a timeout, always on (0 8 1).
 >     - **TX-30.1** Timeout always on, 30–600 s in 30 s steps (0 8 1, as stock's TOT steps).
->     - **TX-30.2** No pre-alert setting: the Transmit screen's timeout bar is the warning, in its warning colour for the last 10 s. At the timeout (TX-30.3) the alert tone sounds once, about 0.4 s after the unkey, when the transmitter is off (a speaker mic hears it too), as most radios do.
+>     - **TX-30.2** No pre-alert setting: the Transmit screen's timeout bar shows the time left, in its warning colour for the last 10 s, and a beep warns 30 s before the timeout (TX-30.6). At the timeout (TX-30.3) the alert tone sounds once, about 0.4 s after the unkey, when the transmitter is off (a speaker mic hears it too), as most radios do.
 >     - **TX-30.3** At the timeout, unkey by TX-26: the UI unkeys at the setting.
 >     - **TX-30.4** The Radio task's sequencer, told the same setting, unkeys 5 s after it as the backstop.
 >     - **TX-30.5** PTT must then be released before it transmits again; holding it does nothing.
+>     - **TX-30.6** With a timeout longer than 30 s, one short beep (1050 Hz, 150 ms) 30 s before it, while still keyed, at Beep volume (0 7 5 2), on the radio's own speaker (and a speaker mic's). A 30 s timeout gets none. The microphone is off for it, as for the talk permit (TONE-21.1): the transmitter goes to tone transmit with the generator silent, the beep plays from DAC1 to the speaker amplifier only (PC12 low, the PA drive untouched), the tone and the speaker go off, 30 ms of silence follow, then the microphone opens again. The far end hears about 0.2 s of quiet carrier. Only a voice key-up gets it: never a data key-up (APRS, SSTV: DAC1 may be theirs), a DTMF sequence being dialled, a bench test or the crossband repeater. The Radio task times it from its own key-up, 30 s before 0 8 1's timeout. No setting.
 > - **TX-31** Long transmissions are duty-limited.
 >     - **TX-31.1** Long transmissions step power down or stop after a duty-cycle limit.
 >     - **TX-31.2** That limit is set on the bench (the board reached about 86 °C after 2 min at full power on 2 m).
@@ -195,7 +196,7 @@ When transmit is refused, the screen names the reason and the menu path that fix
 >     - **TX-44.2** TX-32's battery check runs for every transmission, HF mode's included.
 > - **TX-43** While keyed the cable is quiet, so no data reaches TX audio (decision 130).
 >     - **TX-43.1** While keyed, nothing is sent on UART4 (the cable): the terminal, link, KISS(UART) output, the cable log and XON/XOFF wait, so a bias resistor from pin 11 never carries data into TX audio. The Radio task marks the radio keyed just before the key-up's plan runs and the cable asks before every byte, so at most the byte in flight overlaps. Bluetooth isn't held.
->     - **TX-43.2** Dry TX on (TX-48: PA drive held at 0) sends on, so the bench can read the chips over the cable while keyed.
+>     - **TX-43.2** Dry TX on (TX-48: PA drive held at 0) sends on, so the bench can read the chips over the cable while keyed (not with a speaker mic connected outside a link session: SND-14).
 >     - **TX-43.3** PC10 stays a high GPIO whenever UART4 isn't sending, as stock.
 
 ### Under the hood
@@ -225,6 +226,7 @@ Mock-ups drawn Oct 2, awaiting review (0c). Built in roadmap 4a, measured in 4e.
   - TX-37: decided Oct 4, 2026.
   - TX-36: decided Oct 3, 2026.
   - TX-30: decided Oct 6, 2026.
+  - TX-30.6: decision 582 (Dec 15, 2026, ferrite#537). Stock's menu has only the timeout itself (TOT); our analysis doesn't show whether stock beeps before the cut.
   - TX-38: decided Oct 7, 2026, weights to confirm on the bench.
   - TX-38: bucket doubled to 240 s and the drain from a quarter to half of real time (Nov 24, 2026, decision 451, ferrite#228).
   - TX-41: decision 73, Oct 7, 2026 (Extend TX stopped at 64 MHz); changed Oct 21, 2026 (decision 224): 18–64 MHz as stock. nicFW transmits wherever its own band plan allows, with its own power table.

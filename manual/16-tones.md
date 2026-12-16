@@ -10,7 +10,7 @@ Sends the CTCSS or DCS tone a repeater or group needs, the tone burst that opens
 - **Tone burst:** PTT + SIDE2 sends 1750 Hz.
 - **Tail elimination:** in the Transmit group, 0 8 8: mode (receive-side muting sits beside transmit, in the same setting) and phase; a channel can turn it off or on for itself (TONE-7).
 - **End tone (roger beep):** 0 8 4, beside tail elimination; a channel's End tone overrides it, as its Tail elimination does. Both are set on the tone picker's second page: OK on a channel's Tone cell, then ▼ past the TX tone (TONE-17). A short tone sent as you let go of PTT, before the carrier drops, so the other side hears that you've finished. OK on a value plays it on the speaker without transmitting.
-- **Talk permit:** 0 7 5 7, the last row of Sounds, opens its editor: up to six steps, each a pitch and a length, played on your own speaker as you key up with PTT, then the mic opens. ▲▼ pick a step, ◀▶ pitch or length, the knob changes it, OK plays it, # turns it on or off. Never sent on air; off at first.
+- **Talk permit:** 0 7 5 7 in Sounds opens its editor: up to six steps, each a pitch and a length, played on your own speaker as you key up with PTT, then the mic opens. ▲▼ pick a step, ◀▶ pitch or length, the knob changes it, OK plays it, # turns it on or off. Never sent on air; off at first. **Permit volume**, the row below it (0 7 5 8), makes the sequence louder or quieter than the other beeps; turning it plays the sequence at the new volume.
 
 ### Screens
 
@@ -83,6 +83,7 @@ No mock-up yet.
 >     - **TONE-21.2** PTT let go during the sequence or the 30 ms after it unkeys as a cut (no end tone, CW ID or carrier hold); the microphone never opens.
 >     - **TONE-21.3** Only a voice key-up with a PTT held (PTT A, PTT B or a speaker mic's PTT) gets it: never VOX, a remote key-up, a data key-up (APRS, DTMF, SSTV: DAC1 may be theirs, SSTV-5.6), the crossband repeater, satellite full duplex or a bench test.
 >     - **TONE-21.4** OK in the editor plays the sequence as edited on the speaker, unkeyed, even while it is off; the chips' and the SI4732's audio are muted under it, as a message sound's (SND-13). Not while keyed.
+>     - **TONE-21.5** Permit volume (0 7 5 8, +0 by default): the sequence plays at Beep volume's DAC level (SND-3) moved by −5 to +5 steps, about 6 dB each, kept within the DAC's levels 1–11: Max's level 11 is the ceiling, and the lowest is level 1, never silent. Key beeps, alert tones and message sounds don't change. Turning the knob on the row plays the sequence at the new volume, even while talk permit is off, as TONE-21.4's preview does; the preview and the key-up use it. Saved with the settings; an older record reads +0.
 
 ### Under the hood
 
@@ -112,6 +113,7 @@ No mock-up. Roadmap 4b; deviation measured in 4e.
   - TONE-20: decision 140; receive, decision 142 (Ferrite's D023N opened to a stock radio's D023I on Oct 13, 2026).
   - TONE-20.5: changed Oct 15, 2026 (decision 169): the hint named only the normal form, so a D023I sent to a D023N slot read "Heard D047N" (the receiving session).
   - TONE-21: decision 536 (Dec 2, 2026): proposed and implemented by whoschandler (ferrite#380).
+  - TONE-21.5: decision 584 (Dec 15, 2026, ferrite#641): asked for so the talk permit can be heard in noise without turning up the volume knob, which raises received audio too.
 
 ### Open points
 

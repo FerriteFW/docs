@@ -32,6 +32,7 @@ From a PC or phone on the link (the cable or Bluetooth), `xb start` starts it an
 | Tone gate | On, off (carrier) | On |
 | ID | Off, CW every 10 min (the repeater's own; 0 8 6 2 doesn't apply) | Off |
 | Speaker | Off, on | Off |
+| Direction | Both ways, 1 → 2, 2 → 1 | Both ways |
 
 > **Spec: starting**
 >
@@ -56,7 +57,7 @@ From a PC or phone on the link (the cable or Bluetooth), `xb start` starts it an
 > - **XB-15** Speaker per setting; SIDE1 held monitors the receiving side.
 > - **XB-16** The running screen shows the last 30 minutes of activity: A → B above the line, B → A below, each bar in the colour of the slot it was heard on, the current pass in red.
 > - **XB-17** The four cells under it never move: Passes, Duty (10 min), Next ID, Last pass ("now" while passing).
-> - **XB-18** Simplex only: each side transmits on its own receive frequency, never through its slot's shift or split, so the repeater can't link into another repeater; the start page warns when a side's shift will be ignored and checks transmit on the receive frequencies.
+> - **XB-18** Both ways is simplex only: each side transmits on its own receive frequency, never through its slot's shift or split, so the repeater can't link into another repeater; the start page warns when a side's shift will be ignored and checks transmit on the receive frequencies. One-way is the exception (XB-21).
 > - **XB-19** An alert (SAME, DSC distress) that arrives while the repeater runs doesn't take the screen: it shows as a banner ("ALERT" and the event, with the inbox icon) and counts in the inbox; the repeater keeps running, since others depend on it, and the alert screen opens once the repeater stops.
 
 > **Spec: from the link**
@@ -69,6 +70,7 @@ From a PC or phone on the link (the cable or Bluetooth), `xb start` starts it an
 >     - **XB-20.5** Any key pressed while it runs, the radio's or a remote one, but PTT (XB-14) and SIDE1 (XB-15), stops it: lit or dark, locked or not; that press does nothing else (it wakes a dark screen, and the start page stays up).
 >     - **XB-20.6** Every start and stop is logged with who did it (the radio's keys, remote keys, or the `xb` command; the cable, Bluetooth or the terminal) and, for a stop, why (a key, `xb stop`, its screen closed, the radio refused): a line in the cable log (TERM-28: `xb: started by cmd:bt`, `xb: stopped by radio: a key`), and `by=` in the readback's `xb` line (LINK-19).
 >     - **XB-20.7** Nothing else changes: it is never on at power-up and a remote start isn't remembered (XB-1); power stays Low or Mid (XB-3), each pass keeps its timeout (XB-9) and the duty limit (XB-10); every pass meets the band plan and the power caps (chapter 15) as a start by # does.
+> - **XB-21** Direction (decision 587, ferrite#440; from AxisRay): 1 → 2 or 2 → 1 repeats only from the input side, for linking a handheld to a repeater. The output side transmits on its slot's own transmit frequency, shift or split included (the start page shows it: "One-way TX 146.940 MHz" in place of XB-18's simplex check), and listens on its receive frequency as the downlink: what it hears is never repeated, it plays on the speaker when Speaker is on, and with the tone gate on and its receive tone heard the downlink holds the receiver until it closes. A pass starts only on a fresh reading of the input side. Power stays at most Mid (XB-3), with the timeout and duty cycle as in Both ways. Both ways stays the default; a setting from before reads Both ways (two spare bits of the repeater's flags).
 
 ### Under the hood
 
@@ -99,6 +101,7 @@ Built on Oct 8, 2026 (decision 93), in the `tx` build; not yet run on a radio. S
   - XB-14: changed Oct 6, 2026.
   - XB-18: decided Oct 6, 2026.
   - XB-19: decision 73, Oct 7, 2026.
+  - XB-21: decision 587, Dec 15, 2026 (ferrite#440, AxisRay's pull request #561); XB-18's simplex rule kept for Both ways.
 
 
 ---

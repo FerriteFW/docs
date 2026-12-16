@@ -141,7 +141,7 @@ No menu number; on the HF screen's options page (hold MENU). Kept in the HF stat
 | 0 5 8 | KISS port | Cable, Bluetooth: where 0 5 3's KISS goes (that port speaks raw KISS; KISS on = apps may transmit) | Bluetooth | 26 |
 | 0 5 9 1 | Path | None, WIDE1-1, WIDE1-1,WIDE2-1, custom; custom path, typed (0 5 9 2) | WIDE1-1,WIDE2-1, none | 25 |
 | 0 5 9 3 | TX delay | 100–1000 ms, 50 ms steps | 300 ms | 25 |
-| 0 5 9 4 | TX level | Low, mid, high | Mid | 25 |
+| 0 5 9 4 | Deviation | Low, mid, high | Mid | 25 |
 | 0 5 9 5 | FX.25 on TX | Off, 16, 32, 64 check bytes | 16 bytes | 25 |
 | 0 5 9 6 | Mute speaker for APRS | Off, on | On | 25 |
 | 0 5 9 7 | Shared VHF | APRS first, A·B first (WATCH-17.3: when A or B shares C's VHF chip, who gets the long turns) | APRS first | 13 |
@@ -187,6 +187,8 @@ No menu number; on the HF screen's options page (hold MENU). Kept in the HF stat
 | 0 7 5 5 | Message sound | Off, Ding, Mail, Packet, Droid, Pager | Packet | 25 |
 | 0 7 5 6 | Message volume | Low, mid, high, max | Max | 25 |
 | 0 7 5 7 | Talk permit | Off, on (its editor) | Off | 16 |
+| 0 7 5 8 | Permit volume | −5 to +5 steps from Beep volume | +0 | 16 |
+| 0 7 5 9 | RX noise gate | Off, on | On | 32 |
 | 0 7 6 | LEDs | Off; RX and TX; RX, TX, heartbeat | RX, TX, heartbeat | 31 |
 | 0 7 7 | Power saving | (list) | | 33 |
 | 0 7 7 1 | Battery Save | Off, 1, 2, 3 | 1 | 33 |
@@ -203,7 +205,8 @@ No menu number; on the HF screen's options page (hold MENU). Kept in the HF stat
 | 0 8 2 1 | VOX | Off, on | Off | 18 |
 | 0 8 2 2 | VOX level | 1–9 | 5 | 18 |
 | 0 8 2 3 | VOX tail | 0.5, 1, 1.5, 2, 3, 5 s | 2 s | 18 |
-| 0 8 3 | Mic gain | 1–12 | 8 | 18 |
+| 0 8 3 1 | Mic gain (radio mic) | 1–12 | 8 | 18 |
+| 0 8 3 2 | Speaker mic gain | 1–12 | 9 | 18 |
 | 0 8 4 | End tone (roger) | Off, beep, two-tone up, two-tone down, chirp, Quindar; a channel's End tone overrides it (TONE-10) | Off | 16 |
 | 0 8 5 1 | DTMF dialer | Type and send | — | 17 |
 | 0 8 5 2 | DTMF memories | 16 × 16 digits, 10-character names | Empty | 17 |

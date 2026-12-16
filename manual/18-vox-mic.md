@@ -7,7 +7,7 @@ Hands-free transmit, the mic level, listening on a repeater's input, and sending
 ### Using it
 
 - **VOX:** 0 8 2. Speak to transmit on the active slot; it unkeys once you have been quiet for the tail time (2 s by default).
-- **Mic gain:** 0 8 3.
+- **Mic gain:** 0 8 3 1 for the radio's own mic, 0 8 3 2 for a speaker mic.
 - **Reverse:** hold \* on home, then PTT A (the quick menu, HOME-17): the active slot listens on its input and transmits on its output. A channel can also store Reverse, or Talkaround (transmit on the RX frequency).
 - **CW ID:** set your callsign (0 8 6 1), then CW ID (0 8 6 2).
 
@@ -22,7 +22,8 @@ No mock-up yet.
 | 0 8 2 1 | VOX | Off, on | Off |
 | 0 8 2 2 | VOX level | 1–9 | 5 |
 | 0 8 2 3 | VOX tail | 0.5, 1, 1.5, 2, 3, 5 s | 2 s |
-| 0 8 3 | Mic gain | 1–9 | 8 |
+| 0 8 3 1 | Mic gain (radio mic) | 1–12 | 8 |
+| 0 8 3 2 | Speaker mic gain | 1–12 | 9 |
 | 0 8 6 1 | Callsign | Text | Empty |
 | 0 8 6 2 | CW ID | Off, every 10 min, on unkey | Off |
 | Channel | Reverse | On, off | Off |
@@ -46,10 +47,11 @@ No mock-up yet.
 >     - **VOX-14.1** VOX thresholds are stock's (0x0802F73C), compared, as stock does, with bits 11-4 of the 12-bit PA0 reading (0x0801645C): numbered as stock's menu: level 1 = 21 (keys easiest) up to level 9 = 101, in steps of 10, with stock's 8-count hysteresis.
 >     - **VOX-14.2** So a higher level needs a louder voice, as a higher volume number does (the feel bench-confirmed).
 >     - **VOX-14.3** The setting's help line says so.
-> - **VOX-15** Mic gain 1–12 (0 8 3; 10–12 are VOX-15.3's) sets REG_7D[5:0], the BK4829's mic sensitivity (0.5 dB a step, 0x00–0x3F), to 0x3F − (9 − gain) × 5: 9 is 0x3F, the field's top, 13.5 dB over stock's default 0x24 (0x0801DD90, its Mic Gain setting 0; the chip starts at 0x12) and 4 dB over stock's loudest (its setting 2, the calibration's 0xF210 byte 0: 0x37 on both bench radios); 8, the default, is 0x3A. Each step down is 2.5 dB, to 0x17 at 1. The rest of REG_7D stays as the start-up left it. The calibration byte itself isn't read (decision 126). Decisions 415, 431, 436.
+> - **VOX-15** Mic gain 1–12 (0 8 3 1; 10–12 are VOX-15.3's) sets REG_7D[5:0], the BK4829's mic sensitivity (0.5 dB a step, 0x00–0x3F), to 0x3F − (9 − gain) × 5: 9 is 0x3F, the field's top, 13.5 dB over stock's default 0x24 (0x0801DD90, its Mic Gain setting 0; the chip starts at 0x12) and 4 dB over stock's loudest (its setting 2, the calibration's 0xF210 byte 0: 0x37 on both bench radios); 8, the default, is 0x3A. Each step down is 2.5 dB, to 0x17 at 1. The rest of REG_7D stays as the start-up left it. The calibration byte itself isn't read (decision 126). Decisions 415, 431, 436.
 >     - **VOX-15.1** A settings record from before 0.9.6 (without 0.9.6's mark, its last byte) whose Mic gain is the old default 5 loads at the new default 8; any other value stays, and a 0.9.6 record keeps whatever it holds (decision 436).
->     - **VOX-15.2** A key-up on the speaker mic (its PTT, or VOX or the link with one plugged in, SND-12.7) goes one step above Mic gain, 12 at most: 9 at the default (decisions 436, 445).
+>     - **VOX-15.2** A key-up on the speaker mic (its PTT, or VOX or the link with one plugged in, SND-12.7) uses Speaker mic gain (VOX-15.4) in place of Mic gain; Mic gain is the radio's own mic's only (decision 579, replacing decisions 436 and 445's one step above Mic gain).
 >     - **VOX-15.3** Mic gain 10, 11 and 12, for quiet mics (a speaker mic, mostly), go on past REG_7D's top through the pre-emphasis gain, REG_2C[5:0] (the BK4829 table's "Pre-emphasis Gain (dB)"; stock writes REG_2C 0x0022, 34, once at start-up): REG_7D stays at 0x3F and the voice key-up writes REG_2C's gain as 37, 39 or 42 (about 1 dB a count on the bench, so +3, +5 and +8 dB), putting 0x0022 back at the unkey. Up to 9, and for a data key-up, REG_2C isn't written. At equal level the two registers measured the same distortion and noise; the steps stop well under the chip's limiter (about 4.2 kHz of deviation, where the 3rd harmonic rose to −29 dB). A loud voice on 10–12 can pass a narrow channel's 2.5 kHz: the help line says they're for quiet mics. Decision 445.
+>     - **VOX-15.4** Speaker mic gain (0 8 3 2) is 1–12 with Mic gain's steps (VOX-15, VOX-15.3), 9 by default: the level a speaker mic key-up had at Mic gain's default 8 before it existed. A settings record from before it loads 9, whatever its Mic gain. The row Mic gain (0 8 3) opens both; the group's list shows the radio mic's value. Decision 578 (ferrite#642).
 > - **VOX-6** Mic gain sets REG_7D at every voice key-up, the crossband repeater's too. A data key-up (APRS) sets stock V0.29's 0x34 for the burst (0x0801F01C) instead; the next key-up sets the mic gain again. The mic isn't muted during a burst, as stock.
 
 > **Spec: reverse and talkaround**
@@ -82,7 +84,7 @@ No mock-up. Roadmap 4c. VOX is wired (Oct 8, 2026, decision 96): 0 8 2's setting
 - Rule history and comparisons with stock and nicFW (kept here so the rules state behaviour only):
   - VOX-13: decided Oct 7, 2026; its "1 the least sensitive" corrected Oct 15, 2026 to match VOX-14.1 and the radio (level 1 keyed on the quietest reading).
   - VOX-14: decision 76.
-  - VOX-15: decision 76; 2.5 dB steps up to about stock's loudest, decision 415 (Nov 18, 2026: a speaker mic too quiet on air at 9).; the field's top and 9 the default, decision 431 (Nov 22, 2026: radios' mics differ by 13 dB).
+  - VOX-15: decision 76; 2.5 dB steps up to about stock's loudest, decision 415 (Nov 18, 2026: a speaker mic too quiet on air at 9).; the field's top and 9 the default, decision 431 (Nov 22, 2026: radios' mics differ by 13 dB); Mic gain moved to 0 8 3 1 beside Speaker mic gain (VOX-15.4), decision 579 (Dec 15, 2026).
   - VOX-12: decided Oct 6, 2026. Oct 15, 2026 (decision 164): a callsign changed on setup's callsign page (0 8 6 1) reached CW ID only after a restart (found by XB-12's test); the UI now sends the callsign to the Radio task whenever the setting changes, by any path.
   - VOX-16: decision 87.
   - VOX-3: home only, decision 145 (Oct 13, 2026: VOX keyed in a menu on the bench, so it couldn't be reached to turn it off).
