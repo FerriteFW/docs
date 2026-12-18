@@ -59,6 +59,8 @@ No mock-up yet.
 >     - **CAL-20.2** While it reads "Changed", OK on About asks "Use the calibration as it is?". OK there checks the sector against every CAL-6 check and, only if all pass, records its CRC as the accepted one; transmit unlocks without a restart and About reads Valid. A sector that fails a check stays locked and About reads "Invalid: TX locked". The calibration itself is never written (CAL-1).
 >     - **CAL-20.3** The accepted CRCs are appended after the layout header in its sector (from byte 0x100, 4 bytes each, the last counts), never erased: a power cut can't lose the header, and one cut short reads as another change (accept again). A format clears them with the header.
 >     - **CAL-20.4** The Calibration page (MENU 0 9 8, ◀▶ to it) names the check that failed: "Power byte" (a 0x00 or 0xFF the bands reach) or "Power order" (Low not below Mid, or Mid not below High), each with the band row, entry and level ("Power order: VHF 5, Mid"); "TX windows", "Crystal trim", "Sub-tone gain"; "Store not ready" when the CRC couldn't be checked (the store not mounted), which About shows as "Not checked: locked", not "Changed", and offers no OK for. The sector's own checks come before the CRC: a sector failing one that changed too reads Invalid with its check. The refusal names it too.
+> - **CAL-21** The RM-08's calibration is at 0x00F000–0x00FFFF as on the RT-950 Pro (stock RM-08 reads its battery gauge's thresholds from 0xF200 and its chip gain rows from 0xF300), read only and never written (CAL-1).
+>     - **CAL-21.3** The transmitter chip's PA gain (BK4829 REG_36) comes from the RM-08's own gain rows at 0xF300–0xF3BF, as stock RM-08 reads them: High, Mid and Low, each four rows matching the PA drive curves' rows and entries (the UHF and VHF rows used: the RM-08's bands), a step per entry into stock's table {0x3F, 0x36, 0x2D, 0x24, 0x1B, 0x12, 0x09, 0x00, 0x02, 0x03, 0x04, 0x08} (steps over 11 take the last), with bit 6 set; a step of 0 is 0x7F, full gain. The RT-950 Pro keeps its stock's fixed 0x7F on High and 0x57 on Mid and Low.
 
 ### Under the hood
 
@@ -70,6 +72,7 @@ No mock-up. Calibration backed up and its CRC recorded in 1b; validation and the
 
 ### Settled details
 
+- CAL-21.3: Dec 16, 2026 (Alex, the RM-08's bench: stock gave 7, 15 and 20 W on VHF, Ferrite on the RT-950 Pro's fixed 0x7F / 0x57 gave Mid and Low too little). Read from stock RM-08's code (its "rowB", 0x0801F640 – 0x0801FD3C); with the rows Ferrite matched stock on VHF (Dec 17, 2026). CAL-21.1 and CAL-21.2 (the RM-08's receive side and its layout) come with the RM-08's chapter.
 - the programmed test is stock's: 0xF0E0 byte 0 = 0xFF means blank (0x08011DC8); 0xF200 has its own test (byte 0 = 0x00 or 0xFF). CAL-7's CRC covers the rest.
 - The TX windows and the trim lock are built (`txcal::TxCal::read`, decisions 120, 122): a fault names itself in the boot report's cable log ("tx calibration: locked, ..."). The black radio's windows are 136–174, 400–520, 200–260 and 330–400 MHz, all enabled; Ferrite never allows 330–400 (no region band or hardware range there), and has no trim marker (0xFF).
 - REG_48 = 0xB00F | (0x2B << 4), as stock forces it; the stored bytes are ignored, as stock ignores them.
