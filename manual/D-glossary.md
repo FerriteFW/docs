@@ -50,7 +50,7 @@
 | Path machine | The one piece of code that owns the RF path selects, the band relay and PA7/PC5, break before make (SAFE-11). |
 | Path pins | GPIOs that select the RX and TX RF paths. All cleared before one is set; never RX and TX together. |
 | POCSAG | Pager protocol, decoded at 1200 or 2400 baud (512 isn't one of the radio's modem speeds, DEC-23). |
-| Popups | 0 4 4: whether decoder hits show a toast; they always go to the event log. |
+| Popups | 0 4 4: whether decoder hits show a toast; they always go to the event log. An APRS message to you has its own setting, Message card (0 4 8). |
 | Priority channel | A channel checked during scans: a zone's priority 1 and 2, or one with the Priority flag (CHAN-24, SCAN rules). |
 | Quick message | One of nine stored APRS message texts for fast replies. |
 | Quick settings | MENU on home: the active slot's most-used settings. |

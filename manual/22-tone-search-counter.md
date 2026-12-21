@@ -53,6 +53,15 @@ No mock-up yet.
 > - **TSRCH-11** # holds: the reading freezes on screen while the counter keeps listening; OK then copies the frozen frequency (TSRCH-7), and # again releases it.
 > - **TSRCH-8** The counter only receives. It never keys the transmitter.
 
+**Fox hunt (MENU 0 4 7).** Shows the active slot's signal level for finding a transmitter with a directional antenna: the level now in large digits (green while the squelch is open), the peak, a bar scaled to the last few seconds so a turn of the antenna shows even a dB or two, and a history graph. ▲▼ set the history's length (5 to 60 s), 1 starts over, 2 clears the peak. While it's open the display stays lit and Battery Save waits. Contributed by Olgierd (ferrite#693).
+
+> **Spec: fox hunt**
+>
+> - **FOX-1** Fox hunt (MENU 0 4 7; decision 600) shows the active slot's signal level for finding a transmitter: the level now in dBm in home's frequency digits (green while the squelch is open), its peak, a bar on the last 4 s's scale (at least 6 dB, 1 dB of room each side), and a history graph scrolling left, the newest on the right, scaled to the levels it shows (at least 20 dB, 2 dB of room). Each graph column holds the strongest reading in its time. Levels run from −159 to +95 dBm; close in, the reading follows the signal past 0 dBm (AGC as everywhere).
+> - **FOX-2** Keys: ▲▼ the history's length (5, 10, 20, 30 or 60 s; a new length starts the graph again and keeps the peak); 1 starts the graph, the bar and the peak again; 2 clears the peak; BACK leaves.
+> - **FOX-3** While it is open the display stays lit, Battery Save is held off (an activity every 4 s), and the core runs at the build's speed (PWR-26.1's exclusive-mode reason).
+> - **FOX-4** Readback: `fox level= peak= bar=lo,hi scale=lo,hi length=`.
+
 ### Under the hood
 
 

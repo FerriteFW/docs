@@ -116,6 +116,9 @@ No menu number; on the HF screen's options page (hold MENU). Kept in the HF stat
 | 0 4 4 | Popups | Off, on (3 s toast per decode) | On | 24 |
 | 0 4 5 1 | SAME | Off, on (US and Canada only; hidden elsewhere) | On | 23 |
 | 0 4 5 2 | Location codes | Up to 8: FIPS (US), CLC (Canada) | None | 23 |
+| 0 4 6 | CW decode | Off, on | Off | 27 |
+| 0 4 7 | Fox hunt | Signal level screen | — | 22 |
+| 0 4 8 | Message card | On: an APRS message to you shows a card over home; off: a 3 s toast (APRS-6.7) | On | 25 |
 
 ### 0 5 APRS
 
@@ -233,7 +236,7 @@ No menu number; on the HF screen's options page (hold MENU). Kept in the HF stat
 | 0 9 1 1 | Auto lock | Off, 30 s, 1, 2, 5 min (KEY-20) | Off | 7 |
 | 0 9 1 2 | Key test | — | — | 7 |
 | 0 9 1 3 | Shortcuts | — | — | 7 |
-| 0 9 1 4 | PTT B | Slot B, off (KEY-7.7) | Slot B | 7 |
+| 0 9 1 4 | PTT B | Slot B, off, tone burst (KEY-7.7) | Slot B | 7 |
 | 0 9 2 1 | Bluetooth | Off, on | Off | 29 |
 | 0 9 2 2 | Link status | View | — | 29 |
 | 0 9 2 3 | Cable port | Auto, link, terminal (KISS is 0 5 3's, on 0 5 8's port) | Auto | 37 |

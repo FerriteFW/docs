@@ -25,7 +25,7 @@ None: the mode a picture is sent in is picked each time (Robot 36 first).
 
 > **Spec: SSTV**
 >
-> - **SSTV-1** MENU 0 3 7 opens the SSTV screen. It listens on the active slot; while it's open the watch pauses (the active slot alone is heard) and comes back when it closes; a running scan stops where it is. It doesn't open while transmitting or while the crossband repeater runs, as the satellite screen (SAT-1). Closing it while a picture comes in ends that picture, saved and marked incomplete (SSTV-2.4).
+> - **SSTV-1** MENU 0 3 7 opens the SSTV screen. It listens on the active slot; while it's open the watch pauses (the active slot alone is heard) and comes back when it closes; a running scan stops where it is. It doesn't open while transmitting or while the crossband repeater runs, as the satellite screen (SAT-1). Closing it while a picture comes in ends that picture, saved and marked incomplete (SSTV-2.4). A satellite's SSTV transponder is also decoded on its pass page, with no SSTV screen open (SAT-14.1, SAT-14.2).
 > - **SSTV-2** Receive: Robot 36, Martin M1, Scottie S1, PD90 and PD120.
 >     - **SSTV-2.1** A picture starts on its VIS header (the code and its parity checked); a header heard during a picture that's going well is ignored.
 >     - **SSTV-2.2** The sender's clock error (slant) is corrected from the sync pulses: a straight line fitted to their times sets the line period, within 1.5 % of the mode's.

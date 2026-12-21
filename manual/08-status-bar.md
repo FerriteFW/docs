@@ -96,7 +96,7 @@ The status bar shows only what changes what a key does now, or needs attention. 
   - SBAR-22, SBAR-3: decided Oct 16, 2026 (Alex), built Oct 16, 2026, decision 190: a switch that removes RF from every key-up must never be on unseen. Neither stock nor nicFW has one.
   - SBAR-2: changed Oct 15, 2026 (user, decision 183): with no time the callsign in the clock's place (it showed `--:--`).
   - SBAR-9.4: Dec 17, 2026 (Alex, the RM-08 port): a mobile on a fixed supply has no battery to show; a steady number that only matters when low was noise.
-  - SBAR-9.3: Dec 16, 2026 (Alex), decision 593: the number climbing for 15 s at every power-on read as a battery problem (Discord, 0.9.15).
+  - SBAR-9.3: Dec 16, 2026 (Alex), decision 593: the number climbing for 15 s at every power-on read as a battery problem (Discord, 0.9.15). Built Dec 18, 2026 (ferrite#658); the LEDs' battery colour and Low Power Mode's Auto wait for the settled reading too.
   - SBAR-9: changed Oct 15, 2026 (decision 184): the icon's fill steps at the calibrated thresholds as stock's bars; amber and red now follow the calibrated gauge (the firmware never set them before).
 
 ### Open points

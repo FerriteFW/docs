@@ -68,6 +68,7 @@ No mock-up yet. There is no update screen: the bootloader does the update.
 >     - **UPD-37.2** Install shows the flavours as cards (the radio, its home and menu screens, a longer text) and installs the one picked, Standard unless another is.
 >     - **UPD-37.3** A switch writes the new flavour's image and parts and keeps the channels and settings: a radio's flavours share its storage layout.
 >     - **UPD-37.4** The update feed lists each flavour's file under `ferrite.flavours` (`{ slug: { file, url, sha256, models } }`), checked as the standard release is (UPD-25.1); Consoles before flavours ignore it. The desktop Console bundles every flavour's file; the website build carries none and takes them from the feed. The tools name a file's flavour (`ffw.py check`) and build one (`ffw.py combine --ui xl`, `mkbtf.sh xl`).
+>     - **UPD-37.5** Each flavour's update file carries its own boot logo part (`logo.bin`, UPD-23), so a radio shows from power-on which flavour it runs; the boot screen draws whichever part is installed. Ferrite XL's is the toroid with a thicker ring and "XL" cut out of its bottom, between the first and last windings. The restorer keeps the standard logo built in (BACKUP-13.2). ferrite#672.
 
 ### Under the hood
 
