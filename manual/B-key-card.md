@@ -5,7 +5,7 @@ One fixed map; no key can be reassigned. Short = released under 700 ms. Long = h
 | Key | Home, short | Home, long | Combination | Lists and settings |
 | --- | --- | --- | --- | --- |
 | MENU/OK | Quick settings | More | Held at power-on: settings reset | Open item; keep an edit |
-| BACK | Up one level | Home, from anywhere | — | Up one level; cancel an edit |
+| BACK | Up one level; on home, back to a running scan (SCAN-1.1) | Home, from anywhere | — | Up one level; cancel an edit |
 | ▲▼ | Step frequency or channel | Repeat | SIDE2 held: 1 MHz or 10 channels. SIDE1 held: squelch | Move the highlight |
 | ◀▶ | Channel: zone. VFO: band | Repeat | — | Same as the knob (KEY-19) |
 | Knob | Tune, or step channels | — | SIDE1 held: squelch. SIDE2 held: big steps. Quick menu up: brightness (HOME-17) | Change the highlighted value |
