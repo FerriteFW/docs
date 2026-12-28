@@ -26,10 +26,10 @@ From a PC or phone on the link (the cable or Bluetooth), `xb start` starts it an
 | Setting | Values | Default |
 | --- | --- | --- |
 | Side 1, Side 2 | Two slots, one VHF, one UHF | A, B |
-| Power | Low, mid | Low |
+| Power | Low, mid (RM-08: Low only) | Low |
 | Timeout, per pass | 30 s – 10 min | 3 min |
 | Hang time | 0 – 3 s | 1.0 s |
-| Tone gate | On, off (carrier) | On |
+| Tone gate | On, off (the carrier alone opens it) | On |
 | ID | Off, CW every 10 min (the repeater's own; 0 8 6 2 doesn't apply) | Off |
 | Speaker | Off, on | Off |
 | Direction | Both ways, 1 → 2, 2 → 1 | Both ways |
@@ -39,6 +39,7 @@ From a PC or phone on the link (the cable or Bluetooth), `xb start` starts it an
 > - **XB-1** Never on at power-up.
 > - **XB-2** Refuse to start, saying why, unless: the sides are on **different BK4829s**; neither is HF and no relay change is needed; TX is allowed on both (chapter 15 rules); squelch isn't 0; ID has a callsign (or is off).
 > - **XB-3** Power defaults to Low and is never above Mid: unattended transmitting heats the PA (about 86 °C after 2 min at full power on 2 m), and stock caps repeat at Mid too.
+>     - **XB-3.1** The RM-08 repeats on Low only: the knob on Power stays at Low, and a Mid stored by an earlier build keys Low (decision 624).
 
 > **Spec: running**
 >
@@ -69,7 +70,7 @@ From a PC or phone on the link (the cable or Bluetooth), `xb start` starts it an
 >     - **XB-20.4** While it runs the radio shows its screen, whoever started it; leaving the screen stops it (MODE-1).
 >     - **XB-20.5** Any key pressed while it runs, the radio's or a remote one, but PTT (XB-14) and SIDE1 (XB-15), stops it: lit or dark, locked or not; that press does nothing else (it wakes a dark screen, and the start page stays up).
 >     - **XB-20.6** Every start and stop is logged with who did it (the radio's keys, remote keys, or the `xb` command; the cable, Bluetooth or the terminal) and, for a stop, why (a key, `xb stop`, its screen closed, the radio refused): a line in the cable log (TERM-28: `xb: started by cmd:bt`, `xb: stopped by radio: a key`), and `by=` in the readback's `xb` line (LINK-19).
->     - **XB-20.7** Nothing else changes: it is never on at power-up and a remote start isn't remembered (XB-1); power stays Low or Mid (XB-3), each pass keeps its timeout (XB-9) and the duty limit (XB-10); every pass meets the band plan and the power caps (chapter 15) as a start by # does.
+>     - **XB-20.7** Nothing else changes: it is never on at power-up and a remote start isn't remembered (XB-1); power stays Low or Mid (XB-3; Low on the RM-08, XB-3.1), each pass keeps its timeout (XB-9) and the duty limit (XB-10); every pass meets the band plan and the power caps (chapter 15) as a start by # does.
 > - **XB-21** Direction (decision 587, ferrite#440; from AxisRay): 1 → 2 or 2 → 1 repeats only from the input side, for linking a handheld to a repeater. The output side transmits on its slot's own transmit frequency, shift or split included (the start page shows it: "One-way TX 146.940 MHz" in place of XB-18's simplex check), and listens on its receive frequency as the downlink: what it hears is never repeated, it plays on the speaker when Speaker is on, and with the tone gate on and its receive tone heard the downlink holds the receiver until it closes. A pass starts only on a fresh reading of the input side. Power stays at most Mid (XB-3), with the timeout and duty cycle as in Both ways. Both ways stays the default; a setting from before reads Both ways (two spare bits of the repeater's flags).
 
 ### Under the hood
@@ -89,7 +90,7 @@ Built on Oct 8, 2026 (decision 93), in the `tx` build; not yet run on a radio. S
 ### Settled details
 
 - Simplex only: each side transmits on its own receive frequency, never through a shift or split, so the repeater can't link into another repeater (decided Oct 6, 2026).
-- End tone and tail elimination follow the transmitting slot's settings, as stock plays its ROGER and TAIL at a repeat's unkey (decision 95); power Low or Mid, never High (XB-3).
+- End tone and tail elimination follow the transmitting slot's settings, as stock plays its ROGER and TAIL at a repeat's unkey (decision 95); power Low or Mid, never High (XB-3), and only Low on the RM-08 (XB-3.1).
 - Battery Save stays awake while it runs (XB-13); watch and scans don't run.
 - The repeater's ID is off by default and never keys the radio just to ID (XB-12, decision 94).
 - Rule history and comparisons with stock and nicFW (kept here so the rules state behaviour only):

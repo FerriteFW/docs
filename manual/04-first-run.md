@@ -52,7 +52,7 @@ There's no arming step: after setup, transmit works on your region's amateur ban
 > - **SETUP-1** Run on first boot (no layout header) and from MENU 0 9 7 1.
 > - **SETUP-2** Eight pages in the order above; one question per page.
 > - **SETUP-3** Every page has a default and OK on it gives a working radio, except the region: the eleven regions show nine at a time (the list scrolls, decision 557) and none is chosen until OK on one, since the region decides where you may transmit. The list (here and in 0 9 4) is Canada first, then the rest by name, Other last; the stored values don't change with the order (decision 368), and a new region takes the next value, so a saved one never changes (China, decision 542; Latin America and the Philippines, decision 557).
-> - **SETUP-4** OK next, BACK previous, # skips the rest with defaults kept, except on the pages you type on (callsign, owner card), where # changes the letters (KEY-12) and the hint bar says "# Mode".
+> - **SETUP-4** OK next, BACK previous, # skips the rest with defaults kept, except on the pages you type on (callsign, owner card), where # changes the letters (KEY-12) and the hint bar says "# Mode". On the RM-08, EXIT deletes on those pages while there is text, and the hint bar says Delete; it goes to the page before once the text is empty (KEY-12).
 > - **SETUP-5** Each answer writes its menu setting; changing it later in the menu is the same setting.
 
 > **Spec: transmit in setup**

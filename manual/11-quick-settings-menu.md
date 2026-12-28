@@ -93,7 +93,7 @@ APRS mode, beacon, power, frequency, path, digipeat, beacon text ("Bcn text", th
 > - **MENU-14** An item that doesn't apply stays visible and greyed; selecting it says why (e.g. "VFO only").
 > - **MENU-15** A one-line help for the highlighted item sits at the foot, with its path.
 > - **MENU-16** ▲▼ move; the knob changes the highlighted value live, with no edit step; ◀▶ change it one step. Every hint bar names the knob.
-> - **MENU-17** OK opens items that need room (tone list, squelch with its meter); inside, knob or ◀▶ change, digits type, \* is the point.
+> - **MENU-17** OK opens items that need room (tone list, squelch with its meter); inside, knob or ◀▶ change (on the RM-08 ▲▼ too: up and down the values as listed; for squelch ▲ is a level up), digits type, \* is the point.
 > - **MENU-18** # resets the highlighted value to its default.
 > - **MENU-19** A change takes effect as soon as it is made; only the destructive actions of MENU-23 wait for a confirm.
 > - **MENU-20** BACK leaves an edit and restores the old value; OK keeps it; PTT keeps it and goes home.

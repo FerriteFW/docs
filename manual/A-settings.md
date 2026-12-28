@@ -125,7 +125,7 @@ No menu number; on the HF screen's options page (hold MENU). Kept in the HF stat
 | Menu | Setting | Values | Default | Ch |
 | --- | --- | --- | --- | --- |
 | 0 5 1 | Heard | Station list | — | 25 |
-| 0 5 2 | Messages | Inbox, sent, compose; quick messages in its options (TEXT-7) | — | 25 |
+| 0 5 2 | Messages | APRS chat: a row a station, its conversation, compose; quick messages in its options (TEXT-7) | — | 25 |
 | 0 5 3 | APRS mode | Off, Tracker (beacons only), On, KISS, Pager (POCSAG on C) (each but Off takes slot C) | Off | 25 |
 | 0 5 4 | APRS frequency | Any | The region's (144.390 MHz in the US and Canada) | 25 |
 | 0 5 5 1 | SSID | 0–15, with names | 7 Handheld (decision 191) | 25 |
@@ -146,7 +146,7 @@ No menu number; on the HF screen's options page (hold MENU). Kept in the HF stat
 | 0 5 9 3 | TX delay | 100–1000 ms, 50 ms steps | 300 ms | 25 |
 | 0 5 9 4 | Deviation | Low, mid, high | Mid | 25 |
 | 0 5 9 5 | FX.25 on TX | Off, 16, 32, 64 check bytes | 16 bytes | 25 |
-| 0 5 9 6 | Mute speaker for APRS | Off, on | On | 25 |
+| 0 5 9 6 | Mute speaker | Off, on | On | 25 |
 | 0 5 9 7 | Shared VHF | APRS first, A·B first (WATCH-17.3: when A or B shares C's VHF chip, who gets the long turns) | APRS first | 13 |
 | 0 5 9 8 | Decode log | Off, on (APRS-56: packets heard but not decoded to the event log) | Off | 25 |
 | 0 5 9 9 | Auto reply | Off, on; OK opens its page: reply to, delay, message (APRS-57) | Off | 25 |

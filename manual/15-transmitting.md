@@ -40,7 +40,7 @@ Still blocked with Extend TX on, and why:
 - Below 18 MHz: only the SI4732 receives there, and it can't transmit.
 - 64–136 MHz: neither check allows it. This is FM broadcast and the airband, and AM is receive only anyway.
 - 174–200 MHz: the calibration doesn't allow it, and stock doesn't transmit there either.
-- 260–400 MHz: the calibration has no power drive values past 260 MHz. It allows 330–400 but holds no power values for it, so Ferrite would have nothing to drive the transmitter with and refuses rather than guess.
+- 260–400 MHz: 260–330 MHz has no calibration window and no power drive values. 330–400 MHz has both in the factory calibration (a window and a 350–400 MHz power row) and stock transmits there with Extend TX, but Ferrite leaves it out: no region's amateur band is there, and Ferrite's own range list and power lookup skip it.
 - 520–1300 MHz: the UHF power values end at 520 MHz, and above 1000 MHz is receive only (VFO-21).
 
 Inside the allowed ranges every other check still applies: the emergency frequencies' second PTT (243.0 and 406.0–406.1 MHz; 121.5 is outside the ranges), no AM transmit (the BK4829 has no AM modulator), no split across the band relay (receive on 6 m, transmit on 2 m, TX-37), receive-only channels, busy lockout, the battery, a receive-only build, and a blank or invalid calibration, which locks transmit everywhere.
@@ -146,7 +146,7 @@ When transmit is refused, the screen names the reason and the menu path that fix
 >         - **TX-35.5.1** An automatic transmission's toast (a beacon, KISS, a message, a reply, SSTV, refused or not built) reads "Beacon not sent:" and the reason; where the reason doesn't fit the line after that, the head is the transmission alone ("Beacon: repeater running"), then "Not sent:". The reason is shown whole (WFM's, the longest, meets only SSTV, whose short head leaves it room).
 >     - **TX-35.6** Only a person pressing PTT twice can transmit there.
 >     - **TX-35.7** The APRS frequency on A or B while C is the APRS slot asks for PTT twice the same way, and refuses VOX and remote key-ups (APRS-21.3).
-> - **TX-51** Automatic transmissions (APRS beacons, our messages, acks, digipeats, KISS frames) never key while HF mode, the band scope, the frequency counter, tone search or the satellite screen runs (HF-6, SCOPE-13, SAT-14; decision 462). A person's PTT still keys. Home's scope strip doesn't hold them: it stops for the key-up (TX-24).
+> - **TX-51** Automatic transmissions (APRS beacons, our messages, acks, digipeats, KISS frames) never key while HF mode, the band scope, the frequency counter, tone search, the satellite screen or ACARS runs (HF-6, SCOPE-13, SAT-14, ACARS-11; decisions 462 and 615). A person's PTT still keys. Home's scope strip doesn't hold them: it stops for the key-up (TX-24).
 >     - **TX-51.1** Beacons (Beacon now too) and our messages wait, and go when the mode ends; a frame already waiting for a clear moment waits too.
 >     - **TX-51.2** Acks owed and a waiting digipeat are dropped: they'd be stale by the time the mode ends.
 >     - **TX-51.3** A KISS frame waits within KISS-13's 5 s; one still waiting then is dropped with a toast naming the mode ("KISS not sent: HF mode", HF-7).

@@ -10,7 +10,7 @@ One fixed map; no key can be reassigned. Short = released under 700 ms. Long = h
 | ◀▶ | Channel: zone. VFO: band | Repeat | — | Same as the knob (KEY-19) |
 | Knob | Tune, or step channels | — | SIDE1 held: squelch. SIDE2 held: big steps. Quick menu up: brightness (HOME-17) | Change the highlighted value |
 | ABC | Next slot, A → B → C | Edit the slot in place | — | Leaves edit in place |
-| V/M | VFO ↔ channel | Zones (the zone list) | — | — |
+| V/M | VFO ↔ channel. HF mode: the memories (HF-37) | Zones (the zone list) | — | — |
 | SIDE1 | Tap: monitor latched. Hold: monitor | — | + knob or ▲▼: squelch level | — |
 | SIDE2 | Scan start/stop | Frequency counter, held alone (KEY-22) | + knob or ▲▼: big steps. PTT + SIDE2: tone burst | — |
 | \* | The active slot Normal, Muted (it still receives), Off (HOME-15, HOME-15.1); scanning: skip this hit for this scan | Quick menu (below; not while scanning) | — | Decimal point; Undo for 5 s after a change |
@@ -42,7 +42,7 @@ One fixed map; no key can be reassigned. Short = released under 700 ms. Long = h
 
 **Text entry:** digits multi-tap; \* is a space; # cycles upper, lower, symbols; BACK deletes. ◀▶ move a cursor, and typing and BACK work at it (TEXT-12); the knob does nothing. Message text is predictive (TEXT-1 – TEXT-11): one press per letter, knob picks the word, \* or 0 takes the word and a space, 1 marks (. , ? ! ' / - @ :), # takes the word and goes on to multi-tap to spell (abc, ABC, 123, then T9 again; TEXT-10); \* on the quick messages puts them away to write your own (TEXT-6.1).
 
-**Key lock** (hold #, KEY-13): the keypad locks (PTT, SIDE1 and SIDE2 still work); within 3 s \* makes it All (PTT too) and 0 All but PTT (only PTT). Auto lock (after 0 9 1 1's time, KEY-20) locks the keypad. The volume knob and hold # always work (KEY-14).
+**Key lock** (hold #, KEY-13): the keypad and SIDE2 lock (PTT and SIDE1 still work); within 3 s \* makes it All (PTT too) and 0 All but PTT (only PTT). Auto lock (after 0 9 1 1's time, KEY-20) locks the keypad. The volume knob and hold # always work (KEY-14).
 
 **Setup:** OK next page, BACK previous, # skips the rest (on the callsign and owner pages # is the case key instead).
 

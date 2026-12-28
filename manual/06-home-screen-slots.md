@@ -144,6 +144,7 @@ The three layout boards above predate the name-first channel cards (decision 54)
 > - **EDIT-5** Changing zone or number moves the channel; Home sets the one home channel.
 > - **EDIT-6** Ends on BACK, ABC or 8 s idle; PTT keeps changes and transmits.
 > - **EDIT-7** Settings that don't apply are greyed and say why when selected.
+> - **EDIT-8** A channel is edited where it is stored, without a slot, when no slot should move for it: from HF mode's memories (HF-37), and from the browser's Edit on a channel below 18 MHz. The grid, keys and refusals are the slot editor's; the badge names no slot, and there is no undo. Its frequency takes 0.15–64 MHz. A slot or the home channel on that channel follows the change. Each step goes on from the last change, written yet or not.
 
 ### Under the hood
 

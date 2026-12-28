@@ -15,6 +15,7 @@ Shows signal strength across a range of frequencies so you can find activity and
 7. The marker box shows the marker's frequency and its level in dBm (while listening, the level of what you hear; `- dBm` with no reading).
 8. While you're listening to a signal, **PTT** transmits on it from the active slot.
 9. **Hold MENU** opens the scope options (MENU-25; a short press is OK, which tunes to the marker).
+10. A remote head can open the scope too (LINK-84). The radio says so as it opens. BACK leaves it as usual, and PTT goes home and transmits.
 
 The home layout *single + scope* shows a small scope strip under the active slot. It pauses while you tune, so you hear the frequencies you pass, and comes back half a second after the last step (MODE-4). It keeps an ear on your own frequency: a call there holds it so you hear it, and it sweeps on once the call ends. With broadcast FM playing on another slot it sweeps beside it, and a call mutes the broadcast as usual (MODE-5).
 
@@ -54,7 +55,7 @@ The home layout *single + scope* shows a small scope strip under the active slot
 > - **SCOPE-11** Monitoring sets the chip's receive path, filter and mode for the marker's frequency before it opens audio. Opening or using the scope never clears the scan ignore list.
 > - **SCOPE-12** PTT on the band scope (like HF-23, an exception to KEY-7).
 >     - **SCOPE-12.1** PTT works only while monitoring: the active slot goes to VFO on the monitored frequency (as OK does) and transmits there, with every chapter 15 check; it doesn't go home first.
->     - **SCOPE-12.2** While sweeping, PTT is ignored with a toast "Listen first: SIDE1 at the marker".
+>     - **SCOPE-12.2** While sweeping, PTT is ignored with a toast "Listen first: SIDE1 at the marker". On a scope a remote head opened, PTT leaves it and transmits as from home instead (LINK-84.4).
 > - **SCOPE-13** While the scope is open, watch, scan, background jobs and Battery Save pause, and automatic transmissions (beacons, KISS, digipeating) wait (TX-51); leaving resumes them.
 > - **SCOPE-14** Input first: a key or knob step on the scope, or on home while its strip sweeps, stops the bars' redraw in progress (the rest is drawn on the next pass) and holds the sweep for 200 ms after the last step, its pass starting again from the first point. The input is handled and drawn first; the bars catch up after.
 > - **SCOPE-15** The scale readout, top left of the header: "min/max dBm" (such as "-120/-64 dBm"), grey in autogain and amber in manual gain; "auto" in autogain before the first sweep. The band name sits right of it, before the centre frequency. A gain change redraws the bars and the readout (SCOPE-7, SCOPE-14 still hold).
