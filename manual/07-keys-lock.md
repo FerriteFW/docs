@@ -79,11 +79,11 @@ No mock-up yet.
 > - **KEY-2** One table maps the 20 matrix codes, direct keys, PTTs, side keys and encoder to logical keys; all other code uses logical keys only.
 > - **KEY-3** Short press fires on release, under 700 ms. Long press fires while held, at 700 ms; the release after it does nothing (digits on home too: HOME-8). There is no gap between the two (stock is about 500 ms, nicFW about 1 s).
 > - **KEY-4** ▲▼◀▶ and the knob repeat at 10 per second after 400 ms held (a hold on the broadcast VFO steps one band only, BCR-25.1).
-> - **KEY-5** One BACK rule everywhere: a short BACK goes back one level, to the screen this one was opened from (on home it does nothing); on an edit or a screen's own step (typed digits, a sub-page) it takes that step back first. Hold BACK goes home from any screen, except the modal ones that must not be left: the PIN at power on, a link write in progress and power off. The key test shows a short BACK like any key and is left with hold BACK.
+> - **KEY-5** One BACK rule everywhere: a short BACK goes back one level, to the screen this one was opened from (on home it does nothing); on an edit or a screen's own step (typed digits, a sub-page) it takes that step back first. Hold BACK goes home from any screen, except the modal ones that must not be left: the PIN at power on, a link write in progress and power off. The key test shows a short BACK like any key and is left with hold BACK. Held while transmitting, BACK is a D (DTMF-11) that ends as home comes up (DTMF-7).
 > - **KEY-6** Keys typed ahead are buffered and never dropped while a screen draws.
 > - **KEY-7** Which PTT keys which slot.
 >     - **KEY-7.1** PTT A transmits on the active slot.
->     - **KEY-7.2** PTT B transmits on slot B (0 9 1 4 at Slot B, the default; KEY-7.7).
+>     - **KEY-7.2** PTT B transmits on slot B (0 9 1 4 at Slot B, the default; KEY-7.7). On the TX refused screen and the APRS frequency's prompt (APRS-21.3) each PTT is still its own slot's: PTT B on slot A's message keys B, not A. That prompt never confirms an emergency frequency tuned meanwhile (TX-3).
 >     - **KEY-7.3** From any screen, a PTT goes home first.
 >     - **KEY-7.4** The side-connector PTT transmits on the active slot.
 >     - **KEY-7.5** There is no PTT C: slot C transmits from PTT A when it is the active slot.

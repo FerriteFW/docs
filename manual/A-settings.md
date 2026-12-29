@@ -54,11 +54,12 @@ Zone: name (16), in "scan all", shown in ◀▶, sort by distance, resume rule, 
 | 0 1 2 | Resume | 1–10 s, carrier drop, stop on hit | 5 s | 14 |
 | 0 1 3 | Priority check | Off, every 1–5 s | 2 s | 14 |
 | 0 1 4 | Range presets | Up to 16: name, start, end, step, mode, resume (Global or its own), 48 skips | 2 m, 70 cm, airband, marine | 14 |
-| 0 1 5 | Skip list | View and clear this scan's nuisance skips (\* skips a hit) | — | 14 |
-| 0 1 6 1 | Pause time (# on home while a watched slot receives) | 30 s, 1 min, 5 min | 1 min | 13 |
-| 0 1 6 2 | Direction | Up, down | Up | 14 |
-| 0 1 6 3 | Scan inputs | Off, on | Off | 14 |
-| 0 1 6 4 | Return to | Start, last hit | Last hit | 14 |
+| 0 1 5 | Skip list | View this scan's nuisance skips (\* skips a hit), let one back in or clear them | — | 14 |
+| 0 1 6 | Dual scan | Off, on (VHF and UHF at once: faster; pauses Watch, uses more battery) | Off | 14 |
+| 0 1 7 1 | Pause time (# on home while a watched slot receives) | 30 s, 1 min, 5 min | 1 min | 13 |
+| 0 1 7 2 | Direction | Up, down | Up | 14 |
+| 0 1 7 3 | Scan inputs | Off, on | Off | 14 |
+| 0 1 7 4 | Return to | Start, last hit | Last hit | 14 |
 
 ### 0 2 Channels
 
@@ -115,7 +116,7 @@ No menu number; on the HF screen's options page (hold MENU). Kept in the HF stat
 | 0 4 3 | DTMF decode | Off, on | On | 27 |
 | 0 4 4 | Popups | Off, on (3 s toast per decode) | On | 24 |
 | 0 4 5 1 | SAME | Off, on (US and Canada only; hidden elsewhere) | On | 23 |
-| 0 4 5 2 | Location codes | Up to 8: FIPS (US), CLC (Canada) | None | 23 |
+| 0 4 5 2 | Location codes | Up to 8, six digits: FIPS (US); CLC (Canada's, no longer sent) | None | 23 |
 | 0 4 6 | CW decode | Off, on | Off | 27 |
 | 0 4 7 | Fox hunt | Signal level screen | — | 22 |
 | 0 4 8 | Message card | On: an APRS message to you shows a card over home; off: a 3 s toast (APRS-6.7) | On | 25 |
@@ -174,8 +175,9 @@ No menu number; on the HF screen's options page (hold MENU). Kept in the HF stat
 | 0 7 2 | Layout | Watch, single + scope, watch + activity | Watch | 6 |
 | 0 7 3 1 | S-meter | Bars, dBm | Bars | 31 |
 | 0 7 3 2 | Power-on text | Off, callsign, 16-character text | Callsign | 31 |
-| 0 7 3 3 | Boot screen | Logo, owner card | Logo | 5 |
-| 0 7 3 4 | Airband 8.33 | ICAO name (118.010), frequency (118.008 33) (VFO-18.3) | ICAO name | 9 |
+| 0 7 3 3 | Boot screen | Logo, owner card, picture (once Console has sent one) | Logo | 5 |
+| 0 7 3 4 | Picture time | 2.5 s, 5 s, 10 s | 2.5 s | 5 |
+| 0 7 3 5 | Airband 8.33 | ICAO name (118.010), frequency (118.008 33) (VFO-18.3) | ICAO name | 9 |
 | 0 7 4 1 | Backlight timeout | 5 s–10 min, always on | 1 min | 31 |
 | 0 7 4 2 | Brightness | 1–10; night red keeps its own level | 7 (night red 3) | 31 |
 | 0 7 4 3 | Backlight on transmit | Off, on | On | 31 |

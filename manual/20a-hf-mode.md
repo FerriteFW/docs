@@ -51,7 +51,7 @@ Each band remembers its own VFO. V/M lists your HF memories, every saved channel
 > **Spec: entering and leaving**
 >
 > - **HF-1** HF mode opens only from MENU 0 3 3. No hold-digit shortcut, no side key, and tuning past the lowest home band never enters it.
-> - **HF-2** It refuses to open, saying why, while a chip transmits or the crossband repeater runs.
+> - **HF-2** It refuses to open, saying why, while a chip transmits (a voice key-up, a beacon, a frame or a picture) or the crossband repeater runs.
 > - **HF-3** On entry: the relay is set for the receiver in use (HF-11) and the SI4732 powers up for the mode: AM without the patch, USB, LSB or CW with the patch streamed in behind a progress bar (HF-19). The same bar shows when the first USB, LSB or CW after AM loads it.
 > - **HF-4** BACK leaves HF mode to the screen it was opened from (hold BACK: home): the SI4732 is muted and powered down, the relay follows the active slot again (WATCH-10), and everything paused resumes. A list, menu or editor opened from HF mode returns to it when idle.
 > - **HF-5** The status bar shows the screen name `HF`; `TW`/`DW` and `SCN` are absent while in HF mode.

@@ -60,7 +60,7 @@
 | Relay rule | The band relay follows the active slot (in HF mode, the receiver in use: HF-11); watch turns off while the watched slots need different relay states, and scans needing the other state are refused. |
 | Reverse | Listen on a repeater's input: hold \* on home, then PTT A (the quick menu); the tones swap with the frequencies (VFO-7). |
 | Safe state | All path pins clear, PA drive 0 V, audio amp off. First code after reset and on any fault. |
-| SAME | Weather-alert header codes on US and Canadian weather radio; filtered by FIPS (US) or CLC (Canada) location codes. Decoded by the BK4829 in hardware. |
+| SAME | Weather-alert header codes on US weather radio (Canada's ended in March 2026); filtered by location codes (FIPS). Decoded by the BK4829 in hardware. |
 | Scroll cue | The slim track on the right of a list that shows there is more above or below (DISP-24). |
 | SI4732 | The broadcast receiver chip: FM broadcast (chapter 20); AM, shortwave, SSB in HF mode (chapter 20a). |
 | Slot | One of three receivers, A, B, C, each on a VFO or channel. PTT A keys the active one, PTT B slot B. |

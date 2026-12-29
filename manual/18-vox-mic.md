@@ -42,7 +42,7 @@ No mock-up yet.
 >     - **VOX-3.6** The PA0 tap reads nothing while the audio stage (PB8) is on and decays over seconds after a sound (bench, Oct 13, 2026).
 > - **VOX-4** A VOX transmission runs the full chapter 15 sequence, checks and timeout.
 > - **VOX-5** VOX unkeys once the level stays below threshold for the tail time (0 8 2 3, 2 s by default, as nicFW's VOX Tail).
-> - **VOX-13** VOX keys the active slot, as nicFW's VOX keys the active VFO. Levels are off or 1–9, 1 the most sensitive (keys on the quietest voice) and 9 the least, as VOX-14.1 numbers them (nicFW has 1–15, stock 10 steps).
+> - **VOX-13** VOX keys the active slot, as nicFW's VOX keys the active VFO. Levels are off or 1–9, 1 the most sensitive (keys on the quietest voice) and 9 the least, as VOX-14.1 numbers them (nicFW has 1–15, stock 10 steps). With a PTT held VOX doesn't start a transmission, and the end of speech doesn't end one the PTT keeps (TX-25, TX-30.5).
 > - **VOX-14** VOX levels are stock's thresholds (decision 131).
 >     - **VOX-14.1** VOX thresholds are stock's (0x0802F73C), compared, as stock does, with bits 11-4 of the 12-bit PA0 reading (0x0801645C): numbered as stock's menu: level 1 = 21 (keys easiest) up to level 9 = 101, in steps of 10, with stock's 8-count hysteresis.
 >     - **VOX-14.2** So a higher level needs a louder voice, as a higher volume number does (the feel bench-confirmed).

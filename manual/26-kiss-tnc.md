@@ -7,7 +7,7 @@ Lets an APRS or packet app on a computer or phone use the radio as its modem, re
 ### Using it
 
 1. MENU 0 5 8: the port, **Cable** or **Bluetooth** (Bluetooth by default). Then MENU 0 5 3: **KISS**. That port now speaks raw KISS bytes, which is what apps expect; with KISS off it speaks the Ferrite link protocol (chapter 29).
-2. For Bluetooth, turn it on (MENU 0 9 2 1) and connect from the app.
+2. For Bluetooth, turn it on (MENU 0 9 2 1) and connect from the app. Until it is on, KISS waits and the radio says so.
 3. Received frames go to the app; frames from the app are transmitted on the APRS frequency. Turning KISS on is your consent for apps to transmit packets: KISS has no session, so no PIN is asked, but every transmit check still applies.
 
 **Which apps work.** Most APRS apps are written for the Mobilinkd TNC and its Bluetooth KISS service (`datasheets/protocols/BLE-KISS-API.md`): aprs.fi on iPhone and Android, RadioMail, PocketPacket and the Bluetooth builds of APRSdroid look only for that service, and the classic APRSdroid uses classic Bluetooth (SPP). The radio's stock Bluetooth module offers neither, only a plain serial service, so those apps won't find it over Bluetooth until the module runs our own firmware or is replaced. What works now:
@@ -33,11 +33,15 @@ No mock-up yet.
 > - **KISS-2** Frames from the app are automatic transmissions: callsign set, length cap, never on a busy channel, timeout and duty limit; they are exempt from the 30 s spacing (APRS-9), and the app sets TX delay, persist and slot time with KISS commands (defaults 300 ms, 63, 100 ms; no menu items).
 >     - **KISS-2.1** A client's TX delay under 100 ms (the bottom of 0 5 9 3's range, APRS-48) is raised to 100 ms: with less, the frame starts before most receivers' squelch has opened, and a client written for a TNC that ignores TXDELAY may send 0. Alex, Dec 1, 2026 (decision 516).
 > - **KISS-3** Only the Radio task keys; a KISS frame is a request that can be refused.
-> - **KISS-4** Every frame received on the APRS frequency is sent to the app.
+> - **KISS-4** Every frame received on the APRS frequency is sent to the app. Whole or not at all: one the port has no room for is dropped, never sent cut short.
 > - **KISS-5** Over Bluetooth, KISS uses the plain serial characteristic (FFE0/FFE1), transmit included.
 > - **KISS-6** With KISS on, the chosen port (cable or Bluetooth) carries raw KISS bytes, not link frames; with it off, that port speaks the Ferrite link protocol.
 >     - **KISS-6.1** KISS is turned on and off as 0 5 3's KISS (decision 440); 0 5 8 is only its port, Cable or Bluetooth (Bluetooth by default), kept while KISS is off. Changing 0 5 8 with KISS on moves KISS to that port. A record from before keeps KISS on the port it was on.
 >     - **KISS-6.2** The KISS port is binary, as a port a link session holds (LINK-23): the radio sends no XON or XOFF into it (TERM-13.1's flow control is the terminal's), and a 0x11 or 0x13 from the client is data. Before, a client's settings waiting while the radio was busy (64 bytes and none of them 0x00) could get a 0x13 written into its KISS stream, even in the middle of a frame going to it (decision 517).
+>     - **KISS-6.3** KISS on Bluetooth needs Bluetooth on (0 9 2 1). With it off, KISS waits: slot C stays as it was and nothing listens for an app. The radio says so (ferrite#885):
+>         - Switching 0 5 3 to KISS shows "KISS", "Bluetooth is off: 0 9 2 1". Bluetooth turned off while KISS runs, or 0 5 8 moved to Bluetooth while it is off, stops KISS with the same toast.
+>         - 0 5 3's and 0 5 8's help line says "KISS waits. Bluetooth is off: 0 9 2 1.", and the Status page's Bluetooth row "Off: KISS needs it" in amber (OK opens 0 9 2).
+>         - Turning Bluetooth on starts KISS by itself ("Slot C held by KISS") and the words go. The radio never turns Bluetooth on itself: that is the owner's choice. KISS on the cable needs no Bluetooth.
 > - **KISS-7** Turning KISS on is the consent for apps to transmit packets; KISS has no session, so the link's PIN (LINK-30) isn't asked. The normal transmit checks apply (KISS-2).
 > - **KISS-8** The link protocol carries packets only in Hybrid mode (LINK-83): an app subscribed to frames sends and hears AX.25 frames on its link session and still tunes the radio. KISS mode stays on its own port (KISS-6). The two never run together: KISS on suspends Hybrid mode, and Hybrid mode can't start while KISS is on. Until 0.9.17 the link carried no packets at all (decision 598).
     - **KISS-8.1** Frames heard through a satellite during a pass (SAT-14) go to neither KISS nor Hybrid mode, so no app can ack or digipeat through a satellite (as SAT-14.3 keeps the radio from it); the pass page still shows them.

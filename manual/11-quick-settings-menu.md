@@ -89,6 +89,7 @@ APRS mode, beacon, power, frequency, path, digipeat, beacon text ("Bcn text", th
 >
 > - **MENU-12** Every row shows its number, full name and value; a dot marks a non-default value.
 >     - **MENU-12.1** A group's row shows a live value: its first setting's (0 3 1 Scope, 0 4 5 SAME, 0 7 3 Display, 0 7 4, 0 7 5 Sounds, 0 8 2), 0 8 5 DTMF its tone speed, 0 1 5 the skip count ("Empty" when none); never the menu table's fixed text. (ferrite#135)
+>     - **MENU-12.2** More's rows say what is new under them: Decoders and alerts says "New" while the event log has unread entries, and APRS counts the unread messages and pages, as the envelope does (INBOX-3.1). (ferrite#907: the event log's count showed on APRS.)
 > - **MENU-13** Quick rows say whether the value belongs to this channel or the VFO.
 > - **MENU-14** An item that doesn't apply stays visible and greyed; selecting it says why (e.g. "VFO only").
 > - **MENU-15** A one-line help for the highlighted item sits at the foot, with its path.
@@ -99,7 +100,7 @@ APRS mode, beacon, power, frequency, path, digipeat, beacon text ("Bcn text", th
 > - **MENU-20** BACK leaves an edit and restores the old value; OK keeps it; PTT keeps it and goes home.
 > - **MENU-21** Changes save within 2.5 s (2 s after the last change, looked for every 500 ms: PWR-26.14), power-cut safe. No save step, no pending state.
 > - **MENU-22** After a change, the hint bar offers "\* Undo" for 5 s.
-> - **MENU-23** Only destructive actions confirm (delete channel or zone, reset), naming what goes.
+> - **MENU-23** Only destructive actions confirm (delete channel or zone, reset), naming what goes. OK acts on the item named, wherever it is by then: a list that changes under the question, an open page or a name being typed (Console, Pocket, a packet, a scan) doesn't move it to a neighbour, and with the item gone the page closes and nothing is changed. A new zone or range opens itself.
 
 > **Spec: moving around**
 >
@@ -111,7 +112,7 @@ APRS mode, beacon, power, frequency, path, digipeat, beacon text ("Bcn text", th
 > - **MENU-29** The menu never interrupts the radio: audio, squelch, scan, watch and decoders keep running.
 > - **MENU-30** While transmitting, MENU does nothing.
 > - **MENU-31** A setting that holds a frequency (0 5 4 the APRS frequency, 0 4 2 3 the pager frequency, a range preset's start and end) opens one shared frequency entry box on OK (or its digit): home's entry (digits, \* the point, OK or a whole frequency keeps it, BACK deletes, then leaves), headed with the setting, showing its value now and what it takes. A frequency outside the setting's range is refused with a toast saying why, the digits kept to fix: APRS 64-300 MHz on 5 kHz steps, pagers 136-520 MHz, range edges 18-1300 MHz with the start under the end and never across 18 or 64 MHz (SCAN-14). The knob still steps the value on its row. The terminal's `set` takes the same settings in MHz with the same checks (TERM-12).
-> - **MENU-32** Each settings group whose settings include ones that can take the radio away from its expected behaviour ends with an **Advanced** row: those settings, one list, with defaults that are right for nearly everyone. The rest of the group is what owners change. A group with none has no Advanced row. The full menu itself (MENU 0, hold MENU) is **More**.
+> - **MENU-32** Each settings group whose settings include ones that can take the radio away from its expected behaviour ends with an **Advanced** row, always the group's last: those settings, one list, with defaults that are right for nearly everyone. The rest of the group is what owners change. A group with none has no Advanced row. The full menu itself (MENU 0, hold MENU) is **More**.
 > - **MENU-33** A row stays out of the menu until its feature is built: no row says only "setting comes next". Background job (WATCH-13 – WATCH-15), Scan target (SCAN-2) and the Nearby sort (CHAN-15) left the menu with decision 256, until they are judged worth building; the rows after them closed up (MENU-6.1).
 > - **MENU-34** Hold ABC on the APRS slot opens its quick page: nine APRS settings as a 3 x 3 grid (APRS mode, beacon, power, frequency, path, digipeat, "Bcn text" the beacon comment, text rate, symbol), as hold ABC on another slot opens the slot's (EDIT-1). It is the same page whatever holds C: APRS mode or KISS. Each cell is a menu setting by its path, with the menu's values, steps, greying and reset: the arrows pick (stopping at the grid's edges), a digit picks a cell (MENU-5), the knob changes the value at once (MENU-16, MENU-19, with "\* Undo", MENU-22), OK opens what the menu row opens (MENU-17, MENU-31), # resets (MENU-18), BACK or ABC returns home. A value too long for its cell is cut at a word break, and the help box shows it whole while the cell is picked; otherwise the help box has the setting's help line, or why it is greyed (MENU-14), with its path. Idle, it goes home after the menu timeout (MENU-28). Other screens have no quick page. Alex, Nov 12, 2026 (decision 378).
 

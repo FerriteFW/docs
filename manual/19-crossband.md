@@ -37,7 +37,7 @@ From a PC or phone on the link (the cable or Bluetooth), `xb start` starts it an
 > **Spec: starting**
 >
 > - **XB-1** Never on at power-up.
-> - **XB-2** Refuse to start, saying why, unless: the sides are on **different BK4829s**; neither is HF and no relay change is needed; TX is allowed on both (chapter 15 rules); squelch isn't 0; ID has a callsign (or is off).
+> - **XB-2** Refuse to start, saying why, unless: the sides are on **different BK4829s**; neither is HF and no relay change is needed; TX is allowed on both (chapter 15 rules); squelch isn't 0; ID has a callsign (or is off). The checks hold while it runs too: a side turned off, retuned to the other side's band or made unable to transmit (over the link, say) stops it, with the reason in a toast; so does a one-way output side moved to another transmit frequency.
 > - **XB-3** Power defaults to Low and is never above Mid: unattended transmitting heats the PA (about 86 °C after 2 min at full power on 2 m), and stock caps repeat at Mid too.
 >     - **XB-3.1** The RM-08 repeats on Low only: the knob on Power stays at Low, and a Mid stored by an earlier build keys Low (decision 624).
 
@@ -53,7 +53,7 @@ From a PC or phone on the link (the cable or Bluetooth), `xb start` starts it an
 > - **XB-10** The TX duty and heat limit applies.
 > - **XB-11** A receiver opening within 50 ms of the other side keying is self-hold and ignored.
 > - **XB-12** The repeater's ID is its own setting, off by default and independent of 0 8 6 2: stock's repeater sends none, and people using the repeater may ID themselves. With it on, send the callsign in CW at the end of the first pass, then at the end of the first pass after each 10 minutes; the repeater never keys just to ID, so a series ending less than 10 minutes after its last ID gets none (decisions 93, 94).
-> - **XB-13** Pause watch, scan, APRS and Battery Save while running: Battery Save holds the receivers awake, as when busy, and the radio stays as responsive as without the repeater (keys, display, the link; decision 163).
+> - **XB-13** Pause watch, scan, APRS and Battery Save while running: Battery Save holds the receivers awake, as when busy, and the radio stays as responsive as without the repeater (keys, display, the link; decision 163). Slot C can't be a side while APRS mode, KISS, Hybrid, Tracker or Pager mode holds it: C is on their frequency then, and the passes would go out there. # refuses, naming what holds C, and a repeater running with C as a side stops as they take C, before C is retuned. One without C carries on.
 > - **XB-14** Local PTT while the repeater runs transmits on the slot that PTT keys (KEY-7), interrupting any pass; the Radio task holds the repeater meanwhile and it carries on after, back on its screen. Automatic transmissions (beacons, KISS) are still refused while it runs. Any other key stops it, unkeying first (XB-20.5).
 > - **XB-15** Speaker per setting; SIDE1 held monitors the receiving side.
 > - **XB-16** The running screen shows the last 30 minutes of activity: A → B above the line, B → A below, each bar in the colour of the slot it was heard on, the current pass in red.

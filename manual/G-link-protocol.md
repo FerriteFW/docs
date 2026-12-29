@@ -84,7 +84,7 @@ The wire format of chapter 29 (LINK-1, LINK-21 – LINK-23), as built Oct 6, 202
 | --- | --- | --- | --- | --- |
 | APRS | | | from | the message |
 | Pager | capcode | baud, function | | the message |
-| SAME | | | | the header |
+| SAME | | how many areas (0 in a record from before 0.9.20), 0 | the event | the header, its first four areas (the event code alone before 0.9.20) |
 | DSC | MMSI | category (0 routine, 1 safety, 2 urgency, 3 distress) | | nature or the call |
 | AIS | MMSI | course (degrees), speed (0.1 kn) | vessel | |
 | DTMF | | | | the sequence |
@@ -154,7 +154,7 @@ Layout 3, the chip by address (4 KB sectors; never written: calibration and the 
 | 0x008000 | 16 KB | SSB patch | 0x0B0000 | 64 KB | Dictionary: predictive text's words (decision 345); then 0x0C0000, 1,024 KB free |
 | 0x00C000 | 8 KB | Free: config growth | 0x1C0000 | 512 KB | Language packs (planned) |
 | 0x00E000 | 4 KB | Migration mark (decision 339) |
-| 0x00F000 | 4 KB | Factory calibration: never written | 0x240000 | 256 KB | Boot animation and screens (planned) |
+| 0x00F000 | 4 KB | Factory calibration: never written | 0x240000 | 256 KB | The boot logo (32 KB, UPD-23); 0x250000, 152 KB: the boot picture (BOOT-20); the rest free |
 | 0x010000 | 256 KB | Channels: 4,000 (63 a sector) | 0x280000 | 256 KB | Fonts: the channel-name fonts (`names.bin`, UPD-31), the rest planned |
 | 0x050000 | 20 KB | Zones: 512 (127 a sector) | 0x2C0000 | 128 KB | Event log ring: 992 |
 | 0x055000 | 12 KB | APRS settings and quick messages, A and B (and a spare sector) | 0x2E0000 | 128 KB | Scratch ring (32 sectors) |
