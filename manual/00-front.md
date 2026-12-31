@@ -79,6 +79,10 @@ Chapters: **What it's for · Using it · Screens · Settings · Spec** (numbered
 - [37. The terminal and mini CPS](#37-the-terminal-and-mini-cps)
 - [38. Packet station: mailbox and TNC](#38-packet-station-mailbox-and-tnc)
 
+**Part 10 · Other radios**
+
+- [39. The RM-08 (Experimental)](#39-the-rm-08-experimental)
+
 **Appendices**
 
 - [Appendix A. Every setting, by menu number](#appendix-a-every-setting-by-menu-number)

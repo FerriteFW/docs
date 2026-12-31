@@ -50,6 +50,7 @@ The manual is the spec for the Ferrite firmware for the Radtel RT-950 Pro. The b
 | 36. About and the self-test | [36-about-selftest.md](manual/36-about-selftest.md) |
 | 37. The terminal and mini CPS | [37-terminal-cps.md](manual/37-terminal-cps.md) |
 | 38. Packet station: mailbox and TNC | [38-packet-station.md](manual/38-packet-station.md) |
+| 39. The RM-08 (Experimental) | [39-rm08.md](manual/39-rm08.md) |
 | Appendix A. Every setting, by menu number | [A-settings.md](manual/A-settings.md) |
 | Appendix B. The key card | [B-key-card.md](manual/B-key-card.md) |
 | Appendix C. Safety rules that apply everywhere | [C-safety.md](manual/C-safety.md) |

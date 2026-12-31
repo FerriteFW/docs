@@ -42,7 +42,7 @@ None: the mode a picture is sent in is picked each time (Robot 36 first).
 >     - **SSTV-4.2** A slot's first sector is its header (below); its pixels start at the slot plus 0x1000: 320 x 256, row by row, RGB565 little-endian (640 bytes a row).
 >     - **SSTV-4.3** The header, 64 bytes: magic `SSTV` (4), format 1 (u8), kind (u8: 1 received, 2 to send), the VIS code (u8; 0 for a picture not received), flags (u8: bit 0 clear = complete), width (u16, 320), lines (u16; 0xFFFF while it's being received), UTC seconds (u32; 0 unknown), frequency (u32, 10 Hz units; 0 none), name (16 bytes ASCII, 0-padded), a sequence number (u32: the received slots' order), the rest 0xFF. All little-endian.
 >     - **SSTV-4.4** A received picture's header is written when it starts, with lines 0xFFFF and flags 0xFF; its lines and flags are programmed when it ends (NOR: bits only cleared). A slot without the magic is empty.
->     - **SSTV-4.5** Console writes a picture to send by erasing the slot's 41 sectors, programming the pixels, then the header last (`DATA_WRITE`, LINK-60: the cable only).
+>     - **SSTV-4.5** Console writes a picture to send by erasing the slot's 41 sectors, programming the pixels, then the header last (`DATA_WRITE`, LINK-60: over the cable, or over Bluetooth from 0.9.21, decision 642).
 > - **SSTV-5** Send: OK on a picture (a received one, either picture to send, or the test card) opens Send, and Send sends the picture that was shown, whatever is heard meanwhile; one written over since is not sent. OK on an empty slot says "Nothing to send". A send waits up to 5 s for the store's queued work (an erase as the screen opens) so the picture's rows can be read as it goes.
 >     - **SSTV-5.1** The modes Robot 36, Martin M1, Scottie S1 and PD90 (PD120 isn't sent: its 496 lines would be our 248 doubled). A mode longer than the transmit timeout (TX-30) is refused with its length: "Too long", then its seconds and the timeout's.
 >     - **SSTV-5.2** It's a data transmission on the active slot, at the slot's power: the automatic transmission's checks (TX-35) and the band's rules apply, the audio from DAC1 into the microphone input (as APRS), at the deviation APRS uses.
@@ -70,5 +70,5 @@ Codec, storage, screen and sending built and tested on the host and in the simul
 
 ### Open points
 
-- Pocket: the same pictures over Bluetooth. The radio takes them from 0.9.20 (`DATA_WRITE` inside the send slots, LINK-60, decision 642); Pocket's upload and download are still to come.
+- Pocket: the same pictures over Bluetooth. The radio takes them from 0.9.21 (`DATA_WRITE` inside the send slots, LINK-60, decision 642); Pocket's upload and download are still to come.
 - Sending a received picture with the sender's callsign on it: a matter for the person sending; the radio doesn't add text over a picture.
